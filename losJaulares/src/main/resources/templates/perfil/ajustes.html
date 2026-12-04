@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerAvatar(#{ajustes.titulo}, @{/})}"></header>
+
+        <main class="container lj-container lj-main lj-angosto">
+            <div class="lj-avatar-bloque">
+                <img class="lj-avatar" th:src="@{${usuarioActual != null ? usuarioActual.imagenMostrar : '/img/iconos/avatar.png'}}" alt=""/>
+                <div class="lj-avatar-nombre" th:text="${usuarioActual != null} ? ${usuarioActual.nombreMostrar} : #{ajustes.invitado}">Andres</div>
+                <div th:if="${usuarioActual == null}" class="d-flex flex-wrap gap-3 justify-content-center mt-3">
+                    <a th:href="@{/login}" class="btn lj-btn-principal">[[#{login.login}]]</a>
+                    <a th:href="@{/registro/nuevo}" class="btn lj-btn-secundario">[[#{registro.titulo}]]</a>
+                </div>
+            </div>
+
+            <nav class="lj-menu">
+                <a th:href="@{/perfil}" class="lj-menu-item">
+                    <i class="fa-regular fa-user"></i><span>[[#{plantilla.perfil}]]</span><i class="fa-solid fa-arrow-right lj-flecha"></i>
+                </a>
+                <a th:href="@{/pedido/mis-pedidos}" class="lj-menu-item">
+                    <i class="fa-solid fa-box"></i><span>[[#{plantilla.pedidos}]]</span><i class="fa-solid fa-arrow-right lj-flecha"></i>
+                </a>
+                <a th:href="@{/idioma}" class="lj-menu-item">
+                    <i class="fa-solid fa-globe"></i><span>[[#{idioma.titulo}]]</span><i class="fa-solid fa-arrow-right lj-flecha"></i>
+                </a>
+                <a th:href="@{/politicas}" class="lj-menu-item">
+                    <i class="fa-solid fa-shield-halved"></i><span>[[#{politicas.titulo}]]</span><i class="fa-solid fa-arrow-right lj-flecha"></i>
+                </a>
+                <a th:href="@{/soporte}" class="lj-menu-item">
+                    <i class="fa-solid fa-headset"></i><span>[[#{soporte.titulo}]]</span><i class="fa-solid fa-arrow-right lj-flecha"></i>
+                </a>
+            </nav>
+
+            <th:block th:if="${esAdmin}">
+                <h3 class="lj-titulo-menu"><i class="fa-solid fa-user-shield me-2"></i>[[#{plantilla.admin}]]</h3>
+                <nav class="lj-menu lj-menu-admin">
+                    <a th:href="@{/categoria/listado}" class="lj-menu-item"><i class="fa-solid fa-layer-group"></i><span>[[#{plantilla.categorias}]]</span><i class="fa-solid fa-arrow-right lj-flecha"></i></a>
+                    <a th:href="@{/producto/listado}" class="lj-menu-item"><i class="fa-solid fa-basket-shopping"></i><span>[[#{plantilla.productos}]]</span><i class="fa-solid fa-arrow-right lj-flecha"></i></a>
+                    <a th:href="@{/oferta/listado}" class="lj-menu-item"><i class="fa-solid fa-tags"></i><span>[[#{plantilla.ofertas}]]</span><i class="fa-solid fa-arrow-right lj-flecha"></i></a>
+                    <a th:href="@{/usuario/listado}" class="lj-menu-item"><i class="fa-solid fa-users"></i><span>[[#{plantilla.usuarios}]]</span><i class="fa-solid fa-arrow-right lj-flecha"></i></a>
+                    <a th:href="@{/pedido/listado}" class="lj-menu-item"><i class="fa-solid fa-truck-fast"></i><span>[[#{plantilla.pedidos}]]</span><i class="fa-solid fa-arrow-right lj-flecha"></i></a>
+                </nav>
+            </th:block>
+
+            <form th:if="${usuarioActual != null}" th:action="@{/logout}" method="post" class="text-center mt-5">
+                <button type="submit" class="btn lj-btn-secundario"><i class="fa-solid fa-right-from-bracket me-2"></i>[[#{login.salir.boton}]]</button>
+            </form>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+    </body>
+</html>

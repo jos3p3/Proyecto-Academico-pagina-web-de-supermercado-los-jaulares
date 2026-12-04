@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerTitulo(#{admin.titulo}, @{/ajustes})}"></header>
+
+        <main class="container-xl lj-main">
+            <nav th:replace="~{general/fragmentos :: adminNav('categoria')}"></nav>
+            <section th:replace="~{categoria/fragmentos :: formulario}"></section>
+            <section th:replace="~{categoria/fragmentos :: listado}"></section>
+        </main>
+
+        <section th:replace="~{general/fragmentos :: confirmarEliminar(@{/categoria/eliminar},'idCategoria')}"></section>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+        <script th:src="@{/js/modulos/categoria.js}"></script>
+    </body>
+</html>

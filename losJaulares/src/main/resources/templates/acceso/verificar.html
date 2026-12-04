@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerAcceso(@{/registro/recordar})}"></header>
+
+        <main class="container lj-container lj-main">
+            <h1 class="lj-acceso-titulo">[[#{verificar.titulo}]]</h1>
+            <p class="lj-acceso-texto" th:text="#{verificar.texto(${correoOculto})}">Ingrese el código</p>
+
+            <div th:if="${codigoDemo != null}" class="lj-demo text-center mx-auto mb-4" style="max-width: 520px">
+                <i class="fa-solid fa-circle-info me-1"></i>
+                <span th:utext="#{verificar.demo(${codigoDemo})}">Código de demostración</span>
+            </div>
+
+            <form th:action="@{/registro/verificar}" method="post" id="formCodigo">
+                <div class="lj-codigo">
+                    <input th:each="i : ${#numbers.sequence(1, 5)}" type="text" name="digito" inputmode="numeric"
+                           maxlength="1" pattern="[0-9]" required autocomplete="one-time-code"
+                           th:aria-label="#{verificar.digito(${i})}"/>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn lj-btn-principal lj-btn-grande">[[#{verificar.boton}]]</button>
+                </div>
+            </form>
+            <form th:action="@{/registro/reenviar}" method="post" class="text-center mt-3">
+                <button type="submit" class="lj-btn-texto fw-semibold">[[#{verificar.reenviar}]]</button>
+            </form>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+        <script th:src="@{/js/modulos/acceso.js}"></script>
+    </body>
+</html>

@@ -1,0 +1,54 @@
+<!-- Fragmento 1: línea del carrito (imagen, nombre, precio, cantidad y basurero) -->
+<div th:fragment="item(item)" class="lj-carrito-item">
+    <a class="lj-carrito-img" th:classappend="${#strings.isEmpty(item.producto.rutaImagen)} ? 'lj-sin-foto'" th:href="@{/tienda/producto/{id}(id=${item.producto.idProducto})}">
+        <img th:src="@{${item.producto.imagenMostrar}}" th:alt="${item.producto.descripcion}"/>
+    </a>
+    <div class="lj-carrito-info">
+        <a class="lj-carrito-nombre" th:href="@{/tienda/producto/{id}(id=${item.producto.idProducto})}">
+            [[${item.producto.descripcion}]]
+            <span th:if="${item.oferta != null}" class="lj-etiqueta-oferta" th:text="${item.oferta.etiqueta}">50%</span>
+        </a>
+        <div class="lj-carrito-precio">
+            <span th:text="${'$' + #numbers.formatDecimal(item.precioUnitario, 1, 'COMMA', 2, 'POINT')}">$6.00</span>
+            <del th:if="${item.oferta != null and item.oferta.descuento}"
+                 th:text="${'$' + #numbers.formatDecimal(item.producto.precio, 1, 'COMMA', 2, 'POINT')}">$8.00</del>
+        </div>
+        <form class="lj-cantidad" th:action="@{/carrito/modificar}" method="post">
+            <input type="hidden" name="idProducto" th:value="${item.producto.idProducto}"/>
+            <button type="submit" name="cantidad" th:value="${item.cantidad - 1}" th:aria-label="#{carrito.menos}">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <span th:text="${item.cantidad}">1</span>
+            <button type="submit" name="cantidad" th:value="${item.cantidad + 1}" th:aria-label="#{carrito.mas}"
+                    th:disabled="${item.cantidad >= item.producto.existencias}">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+        </form>
+    </div>
+    <div class="lj-carrito-acciones">
+        <div class="lj-carrito-subtotal" th:text="${'$' + #numbers.formatDecimal(item.subtotal, 1, 'COMMA', 2, 'POINT')}">$6.00</div>
+        <form th:action="@{/carrito/eliminar}" method="post">
+            <input type="hidden" name="idProducto" th:value="${item.producto.idProducto}"/>
+            <button type="submit" class="lj-btn-icono" th:title="#{accion.eliminar}" th:aria-label="#{accion.eliminar}">
+                <i class="fa-regular fa-trash-can"></i>
+            </button>
+        </form>
+    </div>
+</div>
+
+
+<!-- Fragmento 2: totales (Subtotal / Descuentos / Total) -->
+<div th:fragment="totales" class="lj-totales">
+    <div>
+        <span>[[#{carrito.subtotal}]]</span>
+        <span th:text="${'$' + #numbers.formatDecimal(subtotal, 1, 'COMMA', 2, 'POINT')}">$39.00</span>
+    </div>
+    <div th:if="${descuento > 0}" class="lj-descuento">
+        <span>[[#{carrito.descuentos}]]</span>
+        <span th:text="${'-$' + #numbers.formatDecimal(descuento, 1, 'COMMA', 2, 'POINT')}">-$0.00</span>
+    </div>
+    <div class="lj-total">
+        <span>[[#{carrito.total}]]</span>
+        <span th:text="${'$' + #numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">$39.00</span>
+    </div>
+</div>

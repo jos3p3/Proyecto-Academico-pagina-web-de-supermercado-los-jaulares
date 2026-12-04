@@ -1,0 +1,150 @@
+<!-- 1 Fragmento con formulario unificado para agregar y modificar ofertas -->
+<section th:fragment="formulario">
+    <div class="d-flex justify-content-end mb-3">
+        <button type="button" class="btn lj-btn-pill-verde" data-bs-toggle="modal" data-bs-target="#ofertaModal"
+                data-modo="agregar" th:data-titulo="#{oferta.agregar}">
+            <i class="fa-solid fa-plus"></i> [[#{oferta.agregar}]]
+        </button>
+    </div>
+    <div class="modal fade lj-modal-form" id="ofertaModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="ofertaForm" method="post" th:action="@{/oferta/guardar}">
+                    <div class="modal-header" id="ofertaModalHeader">
+                        <h5 class="modal-title" id="ofertaModalTitulo"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" th:aria-label="#{accion.cerrar}"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="ofertaId" name="idOferta"/>
+                        <div class="mb-3">
+                            <label for="ofertaProducto" class="form-label">[[#{oferta.producto}]]</label>
+                            <select id="ofertaProducto" name="producto.idProducto" class="form-select" required>
+                                <option th:each="p : ${productos}" th:value="${p.idProducto}"
+                                        th:text="${p.descripcion + ' - $' + #numbers.formatDecimal(p.precio, 1, 'COMMA', 2, 'POINT')}">Producto</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="ofertaTitulo" class="form-label">[[#{oferta.tituloCampo}]]</label>
+                            <input type="text" id="ofertaTitulo" name="titulo" maxlength="50" class="form-control" required/>
+                        </div>
+                        <div class="mb-3">
+                            <label for="ofertaDescripcion" class="form-label">[[#{oferta.descripcion}]]</label>
+                            <input type="text" id="ofertaDescripcion" name="descripcion" maxlength="150" class="form-control"/>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <label for="ofertaTipo" class="form-label">[[#{oferta.tipo}]]</label>
+                                <select id="ofertaTipo" name="tipo" class="form-select" required>
+                                    <option th:each="t : ${tipos}" th:value="${t}" th:text="#{${'oferta.tipo.' + t.name()}}">Tipo</option>
+                                </select>
+                            </div>
+                            <div class="col-6" id="bloquePorcentaje">
+                                <label for="ofertaPorcentaje" class="form-label">[[#{oferta.porcentaje}]]</label>
+                                <div class="input-group">
+                                    <input type="number" id="ofertaPorcentaje" name="porcentaje" min="1" max="99" step="1" class="form-control"/>
+                                    <span class="input-group-text">%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="ofertaFechaFin" class="form-label">[[#{oferta.fechaFin}]]</label>
+                            <input type="date" id="ofertaFechaFin" name="fechaFin" class="form-control"/>
+                            <div class="form-text">[[#{oferta.fechaFin.ayuda}]]</div>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input type="hidden" name="_activo" value="on"/>
+                            <input type="checkbox" id="ofertaActivo" name="activo" class="form-check-input" role="switch"/>
+                            <label for="ofertaActivo" class="form-check-label">[[#{oferta.activo}]]</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fa-solid fa-xmark"></i> [[#{accion.cerrar}]]
+                        </button>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fa-solid fa-floppy-disk"></i> [[#{accion.guardar}]]
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- fragmento 2 para el listado de ofertas -->
+<section th:fragment="listado">
+    <div class="row g-4">
+        <div class="col-lg-9">
+            <div class="card lj-tabla-card">
+                <div class="card-header"><h4>[[#{oferta.listado}]]</h4></div>
+                <div class="card-body p-0">
+                    <div class="table-responsive" th:if="${ofertas != null and !ofertas.empty}">
+                        <table class="table table-striped table-hover mb-0 lj-tabla">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>[[#{oferta.producto}]]</th>
+                                    <th>[[#{oferta.tituloCampo}]]</th>
+                                    <th>[[#{oferta.tipo}]]</th>
+                                    <th class="text-end">[[#{oferta.precioRegular}]]</th>
+                                    <th class="text-end">[[#{oferta.precioOferta}]]</th>
+                                    <th>[[#{oferta.fechaFin}]]</th>
+                                    <th>[[#{oferta.estado}]]</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="o : ${ofertas}">
+                                    <td>[[${o.idOferta}]]</td>
+                                    <td>
+                                        <img th:src="@{${o.producto.imagenMostrar}}" th:alt="${o.producto.descripcion}" class="me-2"/>
+                                        [[${o.producto.descripcion}]]
+                                    </td>
+                                    <td>
+                                        <div>[[${o.titulo}]]</div>
+                                        <div class="small text-muted" th:text="${o.descripcion}">desc</div>
+                                    </td>
+                                    <td><span class="lj-etiqueta-oferta ms-0" th:text="${o.etiqueta}">50%</span></td>
+                                    <td class="text-end" th:text="${'$' + #numbers.formatDecimal(o.precioRegular, 1, 'COMMA', 2, 'POINT')}">$0.00</td>
+                                    <td class="text-end fw-semibold" th:text="${'$' + #numbers.formatDecimal(o.precioOferta, 1, 'COMMA', 2, 'POINT')}">$0.00</td>
+                                    <td th:text="${o.fechaFin != null} ? ${#temporals.format(o.fechaFin, 'dd/MM/yyyy')} : #{oferta.sinVencimiento}">-</td>
+                                    <td>
+                                        <span th:if="${o.vigente}" class="badge text-bg-success">[[#{oferta.vigente}]]</span>
+                                        <span th:unless="${o.vigente}" class="badge text-bg-secondary">[[#{oferta.noVigente}]]</span>
+                                    </td>
+                                    <td class="text-nowrap text-end">
+                                        <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#ofertaModal"
+                                                data-modo="editar" th:data-titulo="#{accion.actualizar}"
+                                                th:data-id="${o.idOferta}" th:data-producto="${o.producto.idProducto}"
+                                                th:data-titulo-oferta="${o.titulo}" th:data-descripcion="${o.descripcion}"
+                                                th:data-tipo="${o.tipo}" th:data-porcentaje="${o.porcentaje}"
+                                                th:data-fecha-fin="${o.fechaFin}" th:data-activo="${o.activo}">
+                                            <i class="fas fa-pencil-alt"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#confirmModal"
+                                                th:data-bs-id="${o.idOferta}" th:data-bs-descripcion="${o.titulo}">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center p-4" th:if="${ofertas == null or ofertas.empty}">
+                        <span>[[#{lista.vacia}]]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="lj-total-card">
+                <h3>[[#{oferta.total}]]</h3>
+                <div class="valor"><i class="fas fa-tags"></i> [[${totalOfertas}]]</div>
+            </div>
+            <div class="lj-total-card">
+                <h3>[[#{oferta.vigentes}]]</h3>
+                <div class="valor"><i class="fa-solid fa-circle-check"></i> [[${totalVigentes}]]</div>
+            </div>
+        </div>
+    </div>
+</section>

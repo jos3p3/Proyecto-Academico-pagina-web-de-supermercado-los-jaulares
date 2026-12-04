@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerAcceso(@{/login})}"></header>
+
+        <main class="container lj-container lj-main">
+            <h1 class="lj-acceso-titulo">[[#{recuperar.titulo}]]</h1>
+            <p class="lj-acceso-texto">[[#{recuperar.texto}]]</p>
+            <form th:action="@{/registro/recordar}" method="post" class="lj-form">
+                <div class="lj-input-icono">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" name="username" class="form-control" required maxlength="30"
+                           th:value="${username}" th:placeholder="#{login.username}" th:aria-label="#{login.username}"/>
+                </div>
+                <div class="lj-input-icono">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" name="correo" class="form-control" required maxlength="75"
+                           th:value="${correo}" th:placeholder="#{usuario.correo}" th:aria-label="#{usuario.correo}"/>
+                </div>
+                <div class="text-center mt-5">
+                    <button type="submit" class="btn lj-btn-principal lj-btn-grande">[[#{recuperar.boton}]]</button>
+                </div>
+            </form>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+    </body>
+</html>

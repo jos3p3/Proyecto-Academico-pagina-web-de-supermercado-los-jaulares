@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerAcceso(@{/})}"></header>
+
+        <main class="container lj-container lj-main">
+            <nav th:replace="~{acceso/fragmentos :: pestanas('login')}"></nav>
+
+            <form th:action="@{/login}" method="post" class="lj-form mt-5">
+                <div th:if="${param.error}" class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+                    <i class="fa-solid fa-circle-exclamation"></i> [[#{error.login}]]
+                </div>
+                <div class="lj-input-icono">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" name="username" class="form-control" required autofocus autocomplete="username"
+                           th:placeholder="#{login.username}" th:aria-label="#{login.username}"/>
+                </div>
+                <div class="lj-input-icono mb-2">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" name="password" class="form-control" required autocomplete="current-password"
+                           th:placeholder="#{login.password}" th:aria-label="#{login.password}"/>
+                    <button type="button" class="lj-ver-clave" data-ver-clave="password" th:aria-label="#{login.verClave}">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+                <div class="text-end mb-5">
+                    <a th:href="@{/registro/recordar}" class="small text-dark">[[#{login.olvido}]]</a>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn lj-btn-principal">[[#{login.login}]]</button>
+                </div>
+            </form>
+
+            <div class="lj-form">
+                <div th:replace="~{acceso/fragmentos :: social(#{login.social})}"></div>
+                <div class="lj-demo">
+                    <strong><i class="fa-solid fa-circle-info me-1"></i>[[#{login.demo}]]</strong><br/>
+                    <span>admin / admin123 ([[#{login.demo.admin}]])</span> &middot;
+                    <span>andres / andres123 ([[#{login.demo.cliente}]])</span>
+                </div>
+            </div>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+        <section th:replace="~{general/fragmentos :: modalMensaje}"></section>
+        <script th:src="@{/js/modulos/acceso.js}"></script>
+    </body>
+</html>

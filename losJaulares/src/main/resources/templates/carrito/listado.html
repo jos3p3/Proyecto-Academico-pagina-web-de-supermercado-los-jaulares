@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerTienda(@{/})}"></header>
+
+        <main class="container lj-container lj-main">
+            <nav class="lj-migas" aria-label="breadcrumb">
+                <a th:href="@{/}">[[#{plantilla.inicio}]]</a><span class="sep">/</span><strong>[[#{carrito.titulo}]]</strong>
+            </nav>
+
+            <div th:if="${items.empty}" class="lj-vacio">
+                <i class="fa-solid fa-cart-shopping d-block"></i>
+                <p>[[#{carrito.vacio}]]</p>
+                <a th:href="@{/}" class="btn lj-btn-principal">[[#{carrito.seguirComprando}]]</a>
+            </div>
+
+            <div th:unless="${items.empty}">
+                <div class="lj-carrito">
+                    <th:block th:each="item : ${items}">
+                        <div th:replace="~{carrito/fragmentos :: item(${item})}"></div>
+                    </th:block>
+                </div>
+                <div th:replace="~{carrito/fragmentos :: totales}"></div>
+                <div class="text-center">
+                    <a th:href="@{/pago/informacion}" class="btn lj-btn-principal lj-btn-xl">[[#{carrito.finalizar}]]</a>
+                    <div class="mt-3"><a th:href="@{/}" class="lj-link">[[#{carrito.seguirComprando}]]</a></div>
+                </div>
+            </div>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+    </body>
+</html>

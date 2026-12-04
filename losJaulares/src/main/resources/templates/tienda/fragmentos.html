@@ -1,0 +1,88 @@
+<!-- Fragmento 1: íconos de categorías (pantalla "menu") -->
+<section th:fragment="categorias" class="lj-seccion">
+    <h2 class="lj-titulo-seccion">[[#{plantilla.categorias}]]</h2>
+    <div class="lj-categorias">
+        <a th:each="c : ${categorias}" class="lj-categoria" th:href="@{/tienda/categoria/{id}(id=${c.idCategoria})}">
+            <span class="lj-categoria-icono">
+                <img th:src="@{${c.imagenMostrar}}" th:alt="${c.descripcion}"/>
+            </span>
+            <span class="lj-categoria-nombre" th:text="${c.descripcion}">Categoría</span>
+        </a>
+    </div>
+</section>
+
+
+<!-- Fragmento 2: carrusel de ofertas con indicadores (Component 1 del prototipo) -->
+<section th:fragment="carruselOfertas" class="lj-seccion">
+    <div class="d-flex justify-content-between align-items-baseline">
+        <h2 class="lj-titulo-seccion">[[#{plantilla.ofertas}]]</h2>
+        <a th:href="@{/tienda/ofertas}" class="lj-ver-mas">[[#{index.verMas}]]</a>
+    </div>
+    <div th:if="${ofertasCarrusel == null or ofertasCarrusel.empty}" class="lj-vacio">
+        <i class="fa-solid fa-tags d-block"></i>
+        <p class="mb-0">[[#{oferta.vacio}]]</p>
+    </div>
+    <div th:unless="${ofertasCarrusel == null or ofertasCarrusel.empty}" id="carruselOfertas"
+         class="carousel slide lj-carrusel" data-bs-ride="carousel" data-bs-interval="6000">
+        <div class="carousel-inner">
+            <div th:each="o, st : ${ofertasCarrusel}" class="carousel-item" th:classappend="${st.first} ? 'active'">
+                <div th:replace="~{tienda/fragmentos :: tarjetaOferta(${o})}"></div>
+            </div>
+        </div>
+        <div class="carousel-indicators lj-indicadores">
+            <button th:each="o, st : ${ofertasCarrusel}" type="button" data-bs-target="#carruselOfertas"
+                    th:attr="data-bs-slide-to=${st.index},aria-label=${o.titulo}"
+                    th:classappend="${st.first} ? 'active'"></button>
+        </div>
+    </div>
+</section>
+
+
+<!-- Fragmento 3: tarjeta de una oferta con botón "Comprar oferta" -->
+<div th:fragment="tarjetaOferta(o)" class="lj-oferta">
+    <div class="lj-oferta-cuerpo">
+        <div class="lj-oferta-img">
+            <img th:src="@{${o.producto.imagenMostrar}}" th:alt="${o.titulo}"/>
+        </div>
+        <div class="lj-oferta-info">
+            <div class="lj-oferta-titulo" th:text="${o.titulo}">Galletas</div>
+            <div class="lj-oferta-desc" th:text="${o.descripcion}">Descripción de la oferta</div>
+            <div class="lj-oferta-precios">
+                <span th:if="${o.descuento}" class="lj-oferta-antes">$<del
+                        th:text="${#numbers.formatDecimal(o.precioRegular, 1, 'COMMA', 2, 'POINT')}">20.00</del></span>
+                <span class="lj-oferta-precio" th:text="${'$' + #numbers.formatDecimal(o.precioOferta, 1, 'COMMA', 2, 'POINT')}">$10.00</span>
+            </div>
+        </div>
+        <div class="lj-oferta-etiqueta" th:text="${o.etiqueta}">50%</div>
+    </div>
+    <form class="lj-oferta-comprar" th:action="@{/carrito/agregar}" method="post">
+        <input type="hidden" name="idProducto" th:value="${o.producto.idProducto}"/>
+        <input type="hidden" name="cantidad" th:value="${o.dosPorUno} ? 2 : 1"/>
+        <input type="hidden" name="destino" value="carrito"/>
+        <button type="submit" class="btn lj-btn-oferta" th:disabled="${o.producto.agotado}">
+            <span>[[#{oferta.comprar}]]</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+            </svg>
+        </button>
+    </form>
+</div>
+
+
+<!-- Fragmento 4: pestañas de la categoría (General + subcategorías) -->
+<nav th:fragment="pestanasCategoria" class="lj-pestanas" th:aria-label="${categoria.descripcion}">
+    <a class="lj-pestana" th:classappend="${subActual == null} ? 'activo'"
+       th:href="@{/tienda/categoria/{id}(id=${categoria.idCategoria})}">[[#{pestana.general}]]</a>
+    <a th:each="s : ${subcategorias}" class="lj-pestana" th:classappend="${s == subActual} ? 'activo'"
+       th:href="@{/tienda/categoria/{id}(id=${categoria.idCategoria},sub=${s})}" th:text="${s}">Opción</a>
+</nav>
+
+
+<!-- Fragmento 5: pestañas de ofertas (General / 2X1 / Descuentos) -->
+<nav th:fragment="pestanasOfertas" class="lj-pestanas" th:aria-label="#{plantilla.ofertas}">
+    <a class="lj-pestana" th:classappend="${pestana == 'general'} ? 'activo'" th:href="@{/tienda/ofertas}">[[#{pestana.general}]]</a>
+    <a class="lj-pestana" th:classappend="${pestana == '2x1'} ? 'activo'" th:href="@{/tienda/ofertas(tipo='2x1')}">2X1</a>
+    <a class="lj-pestana" th:classappend="${pestana == 'descuentos'} ? 'activo'" th:href="@{/tienda/ofertas(tipo='descuentos')}">[[#{pestana.descuentos}]]</a>
+</nav>

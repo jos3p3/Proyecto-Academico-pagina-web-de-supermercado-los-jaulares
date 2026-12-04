@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerTitulo(#{politicas.titulo}, @{/ajustes})}"></header>
+
+        <main class="container lj-container lj-main">
+            <p class="fw-semibold mt-3 mb-3">[[#{politicas.subtitulo}]]</p>
+            <div class="lj-politica">
+                <p th:each="i : ${#numbers.sequence(1, 5)}" th:text="#{${'politicas.p' + i}}">Texto</p>
+            </div>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+    </body>
+</html>

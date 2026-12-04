@@ -1,0 +1,62 @@
+<!-- Fragmento 1: barra de seguimiento Confirmado / Preparando / Enviando / Entregado -->
+<div th:fragment="seguimiento(p)" class="lj-seguimiento">
+    <div th:each="paso, st : ${pasos}" class="lj-paso"
+         th:classappend="${(st.index <= p.pasoActual ? 'completo ' : '') + (st.index < p.pasoActual ? 'linea' : '')}">
+        <span th:text="#{${'pedido.estado.' + paso.name()}}">Confirmado</span>
+        <span class="lj-paso-punto"></span>
+    </div>
+</div>
+
+
+<!-- Fragmento 2: resumen "3 Items / Pago en efectivo / Orden hace 1 hora / Entrega en 3 horas" -->
+<p th:fragment="resumen(p)" class="lj-orden-resumen">
+    <span th:text="#{pedido.items(${p.cantidadItems})}">3 artículos</span>
+    / <span th:text="#{${'pago.metodo.' + p.metodoPago.name()}}">Pago</span>
+    / <span th:if="${p.minutosTranscurridos < 60}" th:text="#{pedido.hace.minutos(${p.minutosTranscurridos})}">hace 1 min</span><span
+        th:if="${p.minutosTranscurridos >= 60 and p.horasTranscurridas < 24}" th:text="#{pedido.hace.horas(${p.horasTranscurridas})}">hace 1 h</span><span
+        th:if="${p.horasTranscurridas >= 24}" th:text="#{pedido.hace.dias(${p.diasTranscurridos})}">hace 1 día</span>
+    / <span th:if="${p.estado.name() == 'ENTREGADO'}">[[#{pedido.estado.ENTREGADO}]]</span><span
+        th:if="${p.estado.name() == 'CANCELADO'}">[[#{pedido.estado.CANCELADO}]]</span><span
+        th:if="${!p.estado.final}" th:text="${p.tipoEntrega.name() == 'DOMICILIO'} ? #{pedido.entrega.domicilio} : #{pedido.entrega.tienda}">Entrega</span>
+</p>
+
+
+<!-- Fragmento 3: ventana modal con el detalle de la orden (Frame 9 del prototipo) -->
+<div th:fragment="modalDetalle(p)" class="modal fade lj-modal-claro" th:id="${'detallePedido' + p.idPedido}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" th:text="#{pedido.orden(${p.idPedido})}">Orden #1</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" th:aria-label="#{accion.cerrar}"></button>
+            </div>
+            <div class="modal-body pt-0">
+                <ul class="lj-detalle-lista">
+                    <li th:each="d : ${p.detalles}">
+                        <img th:src="@{${d.producto.imagenMostrar}}" th:alt="${d.producto.descripcion}"/>
+                        <div>
+                            <div th:text="${d.producto.descripcion}">Producto</div>
+                            <div class="text-muted small" th:text="${d.cantidad + ' x $' + #numbers.formatDecimal(d.precioUnitario, 1, 'COMMA', 2, 'POINT')}">1 x $0.00</div>
+                        </div>
+                        <strong th:text="${'$' + #numbers.formatDecimal(d.subtotal, 1, 'COMMA', 2, 'POINT')}">$0.00</strong>
+                    </li>
+                </ul>
+                <div class="d-flex justify-content-between mt-3 fs-5">
+                    <span>[[#{carrito.total}]]</span>
+                    <strong th:text="${'$' + #numbers.formatDecimal(p.total, 1, 'COMMA', 2, 'POINT')}">$0.00</strong>
+                </div>
+                <div class="small text-muted mt-2">
+                    <div th:if="${p.tipoEntrega.name() == 'DOMICILIO'}">
+                        <i class="fa-solid fa-truck me-1"></i>
+                        <span th:text="${p.provincia + ', ' + p.canton + ', ' + p.distrito}">Dirección</span>
+                    </div>
+                    <div th:if="${p.tipoEntrega.name() == 'TIENDA'}"><i class="fa-solid fa-store me-1"></i>[[#{pago.tienda}]]</div>
+                    <div th:if="${p.tarjetaUltimos4 != null}"><i class="fa-regular fa-credit-card me-1"></i>**** [[${p.tarjetaUltimos4}]]</div>
+                    <div><i class="fa-regular fa-clock me-1"></i>[[${#temporals.format(p.fecha, 'dd/MM/yyyy HH:mm')}]]</div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 justify-content-center">
+                <button type="button" class="btn lj-btn-secundario px-5" data-bs-dismiss="modal">[[#{accion.regresar}]]</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+<!-- Fragmento 1: pestañas Registro / Inicio de sesión -->
+<nav th:fragment="pestanas(activo)" class="lj-acceso-tabs">
+    <a th:href="@{/registro/nuevo}" class="lj-acceso-tab" th:classappend="${activo == 'registro'} ? 'activo'">[[#{registro.titulo}]]</a>
+    <a th:href="@{/login}" class="lj-acceso-tab" th:classappend="${activo == 'login'} ? 'activo'">[[#{login.titulo}]]</a>
+</nav>
+
+
+<!-- Fragmento 2: botones para iniciar sesión / registrarse con Google, Apple o Facebook -->
+<div th:fragment="social(texto)" class="lj-social">
+    <p th:text="${texto}">O iniciar sesión con</p>
+    <div class="row g-3">
+        <div class="col-12 col-sm-4">
+            <button type="button" class="lj-btn-social" th:data-mensaje="#{login.social.proximamente('Google')}">
+                <img th:src="@{/img/iconos/google.png}" alt=""/> Google
+            </button>
+        </div>
+        <div class="col-12 col-sm-4">
+            <button type="button" class="lj-btn-social" th:data-mensaje="#{login.social.proximamente('Apple')}">
+                <img th:src="@{/img/iconos/apple.png}" alt=""/> Apple
+            </button>
+        </div>
+        <div class="col-12 col-sm-4">
+            <button type="button" class="lj-btn-social" th:data-mensaje="#{login.social.proximamente('Facebook')}">
+                <img th:src="@{/img/iconos/facebook.png}" alt=""/> Facebook
+            </button>
+        </div>
+    </div>
+</div>

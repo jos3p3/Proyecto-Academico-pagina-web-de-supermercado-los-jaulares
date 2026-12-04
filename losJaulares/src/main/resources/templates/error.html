@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerTitulo(#{error.pagina.titulo}, @{/})}"></header>
+        <main class="container lj-container lj-main">
+            <div class="lj-vacio">
+                <i class="fa-solid fa-triangle-exclamation d-block"></i>
+                <h2 class="h4 text-dark" th:text="${status != null} ? (${status} + ' - ' + ${error}) : #{error.pagina.titulo}">Error</h2>
+                <p th:text="${status == 404} ? #{error.pagina.404} : #{error.pagina.texto}">Ocurrió un error.</p>
+                <a th:href="@{/}" class="btn lj-btn-principal">[[#{plantilla.inicio}]]</a>
+            </div>
+        </main>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

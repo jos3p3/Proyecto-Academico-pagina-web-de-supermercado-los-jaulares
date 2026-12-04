@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerTitulo(#{pago.titulo}, @{/carrito/listado})}"></header>
+
+        <main class="container lj-container lj-main lj-medio">
+            <nav class="lj-migas" aria-label="breadcrumb">
+                <a th:href="@{/}">[[#{plantilla.inicio}]]</a><span class="sep">/</span><a
+                    th:href="@{/carrito/listado}">[[#{carrito.titulo}]]</a><span class="sep">/</span><strong>[[#{pago.migas}]]</strong>
+            </nav>
+
+            <form id="formPago" th:action="@{/pago/procesar}" method="post" novalidate>
+                <!-- Envío -->
+                <h2 class="lj-subtitulo"><i class="fa-solid fa-truck"></i> [[#{pago.envio}]]</h2>
+                <div class="lj-segmentado" role="radiogroup" th:aria-label="#{pago.envio}">
+                    <input type="radio" class="btn-check" name="tipoEntrega" id="entregaDomicilio" value="DOMICILIO"
+                           th:checked="${datosPago.tipoEntrega.name() == 'DOMICILIO'}" data-alternar="entrega"/>
+                    <label class="lj-segmento" for="entregaDomicilio">[[#{pago.domicilio}]]</label>
+                    <input type="radio" class="btn-check" name="tipoEntrega" id="entregaTienda" value="TIENDA"
+                           th:checked="${datosPago.tipoEntrega.name() == 'TIENDA'}" data-alternar="entrega"/>
+                    <label class="lj-segmento" for="entregaTienda">[[#{pago.tienda}]]</label>
+                </div>
+
+                <div id="bloqueDomicilio" th:classappend="${datosPago.tipoEntrega.name() == 'TIENDA'} ? 'd-none'">
+                    <div class="lj-campo">
+                        <label for="provincia">[[#{pago.provincia}]]</label>
+                        <select id="provincia" name="provincia" class="form-select"
+                                th:classappend="${errores.containsKey('provincia')} ? 'is-invalid'">
+                            <option value="">[[#{pago.seleccione}]]</option>
+                            <option th:each="pr : ${provincias}" th:value="${pr}" th:text="${pr}"
+                                    th:selected="${pr == datosPago.provincia}">Provincia</option>
+                        </select>
+                        <div class="lj-error" th:if="${errores.containsKey('provincia')}" th:text="${errores.get('provincia')}"></div>
+                    </div>
+                    <div class="lj-campo">
+                        <label for="canton">[[#{pago.canton}]]</label>
+                        <input id="canton" name="canton" type="text" maxlength="50" class="form-control"
+                               th:value="${datosPago.canton}" th:classappend="${errores.containsKey('canton')} ? 'is-invalid'"/>
+                        <div class="lj-error" th:if="${errores.containsKey('canton')}" th:text="${errores.get('canton')}"></div>
+                    </div>
+                    <div class="lj-campo">
+                        <label for="distrito">[[#{pago.distrito}]]</label>
+                        <input id="distrito" name="distrito" type="text" maxlength="50" class="form-control"
+                               th:value="${datosPago.distrito}" th:classappend="${errores.containsKey('distrito')} ? 'is-invalid'"/>
+                        <div class="lj-error" th:if="${errores.containsKey('distrito')}" th:text="${errores.get('distrito')}"></div>
+                    </div>
+                </div>
+
+                <div id="bloqueTienda" class="lj-campo" th:classappend="${datosPago.tipoEntrega.name() == 'DOMICILIO'} ? 'd-none'">
+                    <span class="lj-etiqueta">[[#{pago.tienda.local}]]</span>
+                    <div class="lj-tienda-card">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <strong th:text="${tiendaNombre}">Los Jaulares - Alajuela</strong><br/>
+                            <span th:text="${tiendaDireccion}">Dirección</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detalles del pago -->
+                <h2 class="lj-subtitulo mt-5">[[#{pago.detalles}]]</h2>
+                <p class="lj-ayuda">[[#{pago.detalles.texto}]]</p>
+
+                <div class="lj-campo">
+                    <label for="correo">[[#{pago.correo}]]</label>
+                    <input id="correo" name="correo" type="email" maxlength="75" class="form-control" required
+                           th:value="${datosPago.correo}" th:classappend="${errores.containsKey('correo')} ? 'is-invalid'"/>
+                    <div class="lj-error" th:if="${errores.containsKey('correo')}" th:text="${errores.get('correo')}"></div>
+                </div>
+
+                <span class="lj-etiqueta">[[#{pago.metodo}]]</span>
+                <div class="lj-segmentado mt-2" role="radiogroup" th:aria-label="#{pago.metodo}">
+                    <input type="radio" class="btn-check" name="metodoPago" id="pagoTarjeta" value="TARJETA"
+                           th:checked="${datosPago.metodoPago.name() == 'TARJETA'}" data-alternar="pago"/>
+                    <label class="lj-segmento" for="pagoTarjeta"><i class="fa-regular fa-credit-card me-2"></i>[[#{pago.metodo.TARJETA}]]</label>
+                    <input type="radio" class="btn-check" name="metodoPago" id="pagoEfectivo" value="EFECTIVO"
+                           th:checked="${datosPago.metodoPago.name() == 'EFECTIVO'}" data-alternar="pago"/>
+                    <label class="lj-segmento" for="pagoEfectivo"><i class="fa-solid fa-money-bill-wave me-2"></i>[[#{pago.metodo.EFECTIVO}]]</label>
+                </div>
+
+                <div id="bloqueTarjeta" th:classappend="${datosPago.metodoPago.name() == 'EFECTIVO'} ? 'd-none'">
+                    <div class="lj-campo">
+                        <label for="numeroTarjeta">[[#{pago.tarjeta}]]</label>
+                        <div class="lj-grupo">
+                            <input id="numeroTarjeta" name="numeroTarjeta" type="text" inputmode="numeric" autocomplete="cc-number"
+                                   maxlength="23" class="form-control flex-grow-1" th:placeholder="#{pago.tarjeta.numero}"
+                                   th:value="${datosPago.numeroTarjeta}" th:classappend="${errores.containsKey('numeroTarjeta')} ? 'is-invalid'"/>
+                            <input name="vencimiento" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5"
+                                   class="form-control text-center" style="max-width: 110px" placeholder="MM/YY"
+                                   th:value="${datosPago.vencimiento}" th:classappend="${errores.containsKey('vencimiento')} ? 'is-invalid'"
+                                   th:aria-label="#{pago.tarjeta.vencimiento}"/>
+                            <input name="cvc" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4"
+                                   class="form-control text-center" style="max-width: 110px" placeholder="CVC"
+                                   th:classappend="${errores.containsKey('cvc')} ? 'is-invalid'" aria-label="CVC"/>
+                        </div>
+                        <div class="lj-error" th:if="${errores.containsKey('numeroTarjeta')}" th:text="${errores.get('numeroTarjeta')}"></div>
+                        <div class="lj-error" th:if="${errores.containsKey('vencimiento')}" th:text="${errores.get('vencimiento')}"></div>
+                        <div class="lj-error" th:if="${errores.containsKey('cvc')}" th:text="${errores.get('cvc')}"></div>
+                    </div>
+                    <div class="lj-campo">
+                        <label for="titularTarjeta">[[#{pago.titular}]]</label>
+                        <input id="titularTarjeta" name="titularTarjeta" type="text" maxlength="75" class="form-control"
+                               autocomplete="cc-name" th:value="${datosPago.titularTarjeta}"
+                               th:classappend="${errores.containsKey('titularTarjeta')} ? 'is-invalid'"/>
+                        <div class="lj-error" th:if="${errores.containsKey('titularTarjeta')}" th:text="${errores.get('titularTarjeta')}"></div>
+                    </div>
+                    <div class="lj-campo">
+                        <span class="lj-etiqueta">[[#{pago.direccion}]]</span>
+                        <div class="lj-grupo lj-grupo-columna">
+                            <input name="distritoFacturacion" type="text" maxlength="50" class="form-control text-center"
+                                   th:placeholder="#{pago.distrito}" th:value="${datosPago.distritoFacturacion}"/>
+                            <div class="d-flex">
+                                <input name="ciudad" type="text" maxlength="50" class="form-control" th:placeholder="#{pago.ciudad}"
+                                       th:value="${datosPago.ciudad}"/>
+                                <input name="codigoPostal" type="text" maxlength="20" class="form-control" th:placeholder="#{pago.codigoPostal}"
+                                       th:value="${datosPago.codigoPostal}"/>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="small text-muted"><i class="fa-solid fa-lock me-1"></i>[[#{pago.seguridad}]]</p>
+                </div>
+
+                <div th:replace="~{carrito/fragmentos :: totales}"></div>
+                <div class="text-center">
+                    <button type="submit" class="btn lj-btn-principal lj-btn-grande">[[#{pago.proceder}]]</button>
+                </div>
+            </form>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+        <script th:src="@{/js/modulos/pago.js}"></script>
+    </body>
+</html>

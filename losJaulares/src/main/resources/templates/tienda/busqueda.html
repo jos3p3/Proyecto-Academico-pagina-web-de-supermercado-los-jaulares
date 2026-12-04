@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerTienda(@{/})}"></header>
+
+        <main class="container lj-container lj-main">
+            <nav class="lj-migas" aria-label="breadcrumb">
+                <a th:href="@{/}">[[#{plantilla.inicio}]]</a><span class="sep">/</span><strong>[[#{buscar.titulo}]]</strong>
+            </nav>
+            <h2 class="lj-titulo-seccion" th:if="${texto != null and !#strings.isEmpty(texto)}"
+                th:text="#{buscar.resultados(${productos.size()}, ${texto})}">Resultados</h2>
+            <div th:replace="~{general/fragmentos :: gridProductos(${productos}, ${mapaOfertas})}"></div>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+    </body>
+</html>

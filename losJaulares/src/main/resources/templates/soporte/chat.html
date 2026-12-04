@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerTitulo(#{chat.titulo}, @{/soporte})}"></header>
+
+        <main class="container lj-container lj-main lj-angosto">
+            <div class="lj-chat" id="chat">
+                <!-- Mensaje de bienvenida del equipo de soporte -->
+                <div class="lj-burbuja">
+                    <i class="fa-solid fa-headset fs-5"></i>
+                    <div>
+                        <div class="lj-burbuja-autor">[[#{chat.soporte}]]</div>
+                        <div th:text="#{chat.bienvenida(${usuarioActual.nombreMostrar})}">¡Hola! ¿En qué podemos ayudarle?</div>
+                    </div>
+                </div>
+                <div th:each="m : ${mensajes}" class="lj-burbuja" th:classappend="${m.deSoporte} ? '' : 'propia'">
+                    <i th:class="${m.deSoporte} ? 'fa-solid fa-headset fs-5' : 'fa-regular fa-user fs-5'"></i>
+                    <div>
+                        <div class="lj-burbuja-autor" th:text="${m.deSoporte} ? #{chat.soporte} : ${usuarioActual.nombreMostrar}">Autor</div>
+                        <div th:text="${m.texto}">Mensaje</div>
+                        <div class="lj-burbuja-hora" th:text="${#temporals.format(m.fecha, 'dd/MM HH:mm')}">10:00</div>
+                    </div>
+                </div>
+            </div>
+            <form class="lj-chat-form" th:action="@{/soporte/chat}" method="post">
+                <input type="text" name="texto" class="form-control" maxlength="500" required autocomplete="off"
+                       th:placeholder="#{chat.escribir}" th:aria-label="#{chat.escribir}"/>
+                <button type="submit" class="btn lj-btn-pill-verde" th:aria-label="#{chat.enviar}">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+    </body>
+</html>

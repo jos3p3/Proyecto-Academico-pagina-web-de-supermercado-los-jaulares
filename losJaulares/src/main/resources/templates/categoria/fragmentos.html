@@ -1,0 +1,105 @@
+<!-- 1 Fragmento con formulario unificado para agregar y modificar categoría -->
+<section th:fragment="formulario">
+    <div class="d-flex justify-content-end mb-3">
+        <button type="button" class="btn lj-btn-pill-verde" data-bs-toggle="modal" data-bs-target="#categoriaModal"
+                data-modo="agregar" th:data-titulo="#{categoria.agregar}">
+            <i class="fa-solid fa-plus"></i> [[#{categoria.agregar}]]
+        </button>
+    </div>
+    <div class="modal fade lj-modal-form" id="categoriaModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="categoriaForm" method="post" th:action="@{/categoria/guardar}" enctype="multipart/form-data">
+                    <div class="modal-header" id="categoriaModalHeader">
+                        <h5 class="modal-title" id="categoriaModalTitulo"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" th:aria-label="#{accion.cerrar}"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="categoriaId" name="idCategoria"/>
+                        <input type="hidden" id="categoriaRutaImagen" name="rutaImagen"/>
+                        <div class="mb-3">
+                            <label for="categoriaDescripcion" class="form-label">[[#{categoria.descripcion}]]</label>
+                            <input type="text" id="categoriaDescripcion" name="descripcion" class="form-control" maxlength="50" required/>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input type="hidden" name="_activo" value="on"/>
+                            <input type="checkbox" id="categoriaActivo" name="activo" class="form-check-input" role="switch"/>
+                            <label for="categoriaActivo" class="form-check-label">[[#{categoria.activo}]]</label>
+                        </div>
+                        <div class="mb-3">
+                            <label for="categoriaImagenFile" class="form-label">[[#{categoria.imagen}]]</label>
+                            <input type="file" id="categoriaImagenFile" name="imagenFile" class="form-control" accept="image/*"/>
+                            <img id="categoriaPreview" class="d-none mt-2 lj-preview" th:alt="#{categoria.imagen}"/>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fa-solid fa-xmark"></i> [[#{accion.cerrar}]]
+                        </button>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fa-solid fa-floppy-disk"></i> [[#{accion.guardar}]]
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- fragmento 2 para el listado de categorias -->
+<section th:fragment="listado">
+    <div class="row g-4">
+        <div class="col-lg-9">
+            <div class="card lj-tabla-card">
+                <div class="card-header"><h4>[[#{categoria.listado}]]</h4></div>
+                <div class="card-body p-0">
+                    <div class="table-responsive" th:if="${categorias != null and !categorias.empty}">
+                        <table class="table table-striped table-hover mb-0 lj-tabla">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>[[#{categoria.descripcion}]]</th>
+                                    <th>[[#{categoria.imagen}]]</th>
+                                    <th>[[#{categoria.activo}]]</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="c : ${categorias}">
+                                    <td>[[${c.idCategoria}]]</td>
+                                    <td>[[${c.descripcion}]]</td>
+                                    <td><img th:if="${!#strings.isEmpty(c.rutaImagen)}" th:src="@{${c.rutaImagen}}" th:alt="${c.descripcion}"/></td>
+                                    <td>
+                                        <span th:if="${c.activo}" class="badge text-bg-success">[[#{categoria.estado.activa}]]</span>
+                                        <span th:unless="${c.activo}" class="badge text-bg-secondary">[[#{categoria.estado.inactiva}]]</span>
+                                    </td>
+                                    <td class="text-nowrap text-end">
+                                        <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#categoriaModal"
+                                                data-modo="editar" th:data-titulo="#{accion.actualizar}" th:data-id="${c.idCategoria}"
+                                                th:data-descripcion="${c.descripcion}" th:data-activo="${c.activo}"
+                                                th:data-imagen="${c.rutaImagen != null ? c.rutaImagen : ''}">
+                                            <i class="fas fa-pencil-alt"></i> [[#{accion.actualizar}]]
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#confirmModal"
+                                                th:data-bs-id="${c.idCategoria}" th:data-bs-descripcion="${c.descripcion}">
+                                            <i class="fa-solid fa-trash"></i> [[#{accion.eliminar}]]
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center p-4" th:if="${categorias == null or categorias.empty}">
+                        <span>[[#{lista.vacia}]]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="lj-total-card">
+                <h3>[[#{categoria.total}]]</h3>
+                <div class="valor"><i class="fas fa-layer-group"></i> [[${totalCategorias}]]</div>
+            </div>
+        </div>
+    </div>
+</section>

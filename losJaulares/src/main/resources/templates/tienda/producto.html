@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerTienda(@{/tienda/categoria/{id}(id=${producto.categoria.idCategoria})})}"></header>
+
+        <main class="container lj-container lj-main">
+            <nav class="lj-migas" aria-label="breadcrumb">
+                <a th:href="@{/}">[[#{plantilla.inicio}]]</a><span class="sep">/</span><a
+                    th:href="@{/tienda/categoria/{id}(id=${producto.categoria.idCategoria})}"
+                    th:text="${producto.categoria.descripcion}">Categoría</a><span class="sep">/</span><strong
+                    th:text="${producto.descripcion}">producto</strong>
+            </nav>
+
+            <!-- Pantalla "Vista del producto" -->
+            <article class="lj-detalle">
+                <div class="lj-detalle-cabecera">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-12 col-sm-4">
+                            <div class="lj-detalle-img" th:classappend="${#strings.isEmpty(producto.rutaImagen)} ? 'lj-sin-foto'">
+                                <img th:src="@{${producto.imagenMostrar}}" th:alt="${producto.descripcion}"/>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-8">
+                            <div class="lj-detalle-fila">
+                                <h1 class="lj-detalle-nombre" th:text="${producto.descripcion}">Shampoo</h1>
+                                <span class="lj-detalle-precio">
+                                    <del th:if="${oferta != null and oferta.descuento}"
+                                         th:text="${'$' + #numbers.formatDecimal(producto.precio, 1, 'COMMA', 2, 'POINT')}">$0.00</del>
+                                    <span th:text="${'$' + #numbers.formatDecimal(oferta != null ? oferta.precioOferta : producto.precio, 1, 'COMMA', 2, 'POINT')}">$8.00</span>
+                                </span>
+                            </div>
+                            <div class="lj-detalle-fila">
+                                <span>[[#{producto.codigo}]]</span>
+                                <span th:text="${producto.codigo}">1234</span>
+                            </div>
+                            <div class="lj-detalle-meta">
+                                <span th:if="${oferta != null}" class="lj-chip lj-chip-oferta">
+                                    <i class="fa-solid fa-tags"></i>
+                                    <span th:text="${oferta.dosPorUno} ? #{oferta.dosPorUno} : #{oferta.descuento(${oferta.porcentaje})}">Oferta</span>
+                                </span>
+                                <span th:if="${producto.subcategoria != null}" class="lj-chip">
+                                    <i class="fa-solid fa-layer-group"></i> <span th:text="${producto.subcategoria}">Sub</span>
+                                </span>
+                                <span class="lj-chip" th:unless="${producto.agotado}">
+                                    <i class="fa-solid fa-box"></i> <span th:text="#{producto.disponibles(${producto.existencias})}">5 disponibles</span>
+                                </span>
+                                <span class="lj-chip" th:if="${producto.agotado}">
+                                    <i class="fa-solid fa-ban"></i> [[#{producto.agotado}]]
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="nav lj-detalle-tabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="tab-descripcion" data-bs-toggle="tab" data-bs-target="#panelDescripcion"
+                                    type="button" role="tab" aria-controls="panelDescripcion" aria-selected="true">[[#{producto.tab.descripcion}]]</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab-caracteristicas" data-bs-toggle="tab" data-bs-target="#panelCaracteristicas"
+                                    type="button" role="tab" aria-controls="panelCaracteristicas" aria-selected="false">[[#{producto.tab.caracteristicas}]]</button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tab-content lj-detalle-contenido">
+                    <div class="tab-pane fade show active" id="panelDescripcion" role="tabpanel" aria-labelledby="tab-descripcion">
+                        <p th:if="${producto.detalle != null and !#strings.isEmpty(producto.detalle)}" th:text="${producto.detalle}">Descripción</p>
+                        <p th:if="${producto.detalle == null or #strings.isEmpty(producto.detalle)}" class="text-muted">[[#{producto.sinDescripcion}]]</p>
+                    </div>
+                    <div class="tab-pane fade" id="panelCaracteristicas" role="tabpanel" aria-labelledby="tab-caracteristicas">
+                        <ul class="lj-caracteristicas" th:if="${!producto.listaCaracteristicas.empty}">
+                            <li th:each="c : ${producto.listaCaracteristicas}" th:text="${c}">Característica</li>
+                        </ul>
+                        <p th:if="${producto.listaCaracteristicas.empty}" class="text-muted">[[#{producto.sinCaracteristicas}]]</p>
+                    </div>
+                </div>
+                <form class="lj-detalle-comprar" th:action="@{/carrito/agregar}" method="post">
+                    <input type="hidden" name="idProducto" th:value="${producto.idProducto}"/>
+                    <input type="hidden" name="destino" value="carrito"/>
+                    <div class="lj-cantidad" th:unless="${producto.agotado}">
+                        <button type="button" data-cantidad="-1" th:aria-label="#{carrito.menos}"><i class="fa-solid fa-minus"></i></button>
+                        <input type="number" name="cantidad" value="1" min="1" th:max="${producto.existencias}"
+                               th:aria-label="#{carrito.cantidad}"/>
+                        <button type="button" data-cantidad="1" th:aria-label="#{carrito.mas}"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <button type="submit" class="btn lj-btn-principal lj-btn-xl" th:disabled="${producto.agotado}">[[#{producto.comprar}]]</button>
+                </form>
+            </article>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+    </body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerTitulo(#{e403.titulo}, @{/})}"></header>
+        <main class="container lj-container lj-main">
+            <div class="lj-vacio">
+                <i class="fa-solid fa-lock d-block"></i>
+                <h2 class="h4 text-dark">[[#{e403.titulo}]]</h2>
+                <p>[[#{e403.texto}]]</p>
+                <a th:href="@{/}" class="btn lj-btn-principal">[[#{plantilla.inicio}]]</a>
+            </div>
+        </main>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

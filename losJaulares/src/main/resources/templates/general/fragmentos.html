@@ -1,0 +1,285 @@
+<!-- Fragmento #1 que irá en el head de todas las páginas, así se incluye todo lo necesario de configuración-->
+<head th:fragment="head">
+    <title>Los Jaulares</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Los Jaulares - Supermercado en línea"/>
+    <link rel="icon" type="image/png" sizes="16x16" th:href="@{/fav/favicon-16x16.png}"/>
+    <link rel="icon" type="image/png" sizes="32x32" th:href="@{/fav/favicon-32x32.png}"/>
+    <link rel="icon" type="image/png" sizes="96x96" th:href="@{/fav/favicon-96x96.png}"/>
+    <link rel="icon" type="image/png" sizes="256x256" th:href="@{/fav/favicon-256x256.png}"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Roboto:wght@300;400;500;700;800&amp;display=swap" rel="stylesheet"/>
+    <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link th:href="@{/webjars/font-awesome/css/all.css}" rel="stylesheet"/>
+    <link th:href="@{/css/estilos.css}" rel="stylesheet"/>
+    <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+    <script th:src="@{/webjars/popper.js/umd/popper.min.js}"></script>
+    <script th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>
+    <script th:src="@{/js/rutinas.js}"></script>
+</head>
+
+
+<!-- Fragmento #2 encabezado de la tienda: logo, flecha de regreso, barra de búsqueda, carrito y perfil -->
+<header th:fragment="headerTienda(urlRegresar)" class="lj-header lj-header-tienda">
+    <div class="container lj-container">
+        <div class="lj-header-top">
+            <a th:if="${urlRegresar != null}" th:href="${urlRegresar}" class="lj-regresar"
+               th:title="#{accion.regresar}" th:aria-label="#{accion.regresar}">
+                <i class="fa-regular fa-circle-left"></i>
+            </a>
+            <a th:href="@{/}" class="lj-marca">[[#{aplicacion.titulo}]]</a>
+            <div th:if="${esAdmin}" class="lj-admin-menu dropdown">
+                <button class="btn btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa-solid fa-user-shield"></i> [[#{plantilla.admin}]]
+                </button>
+                <ul th:replace="~{general/fragmentos :: opcionesAdmin}"></ul>
+            </div>
+        </div>
+        <div class="lj-header-barra">
+            <form class="lj-buscador" th:action="@{/buscar}" method="get" role="search">
+                <input class="form-control" type="search" name="q" th:value="${texto}"
+                       th:placeholder="#{buscar.placeholder}" th:aria-label="#{buscar.placeholder}"/>
+                <button class="lj-buscador-btn" type="submit" th:aria-label="#{accion.buscar}">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+            <a th:href="@{/carrito/listado}" class="lj-header-icono">
+                <span class="position-relative">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span th:if="${cantidadCarrito != null and cantidadCarrito > 0}" class="lj-badge"
+                          th:text="${cantidadCarrito}">0</span>
+                </span>
+                <span class="lj-header-icono-texto">[[#{plantilla.carrito}]]</span>
+            </a>
+            <a th:href="@{/ajustes}" class="lj-header-icono">
+                <i class="fa-regular fa-user"></i>
+                <span class="lj-header-icono-texto">[[#{plantilla.perfil}]]</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+
+<!-- Fragmento #3 encabezado con título (Ajustes, Perfil, Mis órdenes, Soporte, Idioma, Pago...) -->
+<header th:fragment="headerTitulo(titulo, urlRegresar)" class="lj-header lj-header-titulo">
+    <div class="container lj-container">
+        <div class="lj-header-top">
+            <a th:if="${urlRegresar != null}" th:href="${urlRegresar}" class="lj-regresar"
+               th:title="#{accion.regresar}" th:aria-label="#{accion.regresar}">
+                <i class="fa-regular fa-circle-left"></i>
+            </a>
+            <h1 class="lj-header-h1" th:text="${titulo}">Título</h1>
+            <div class="lj-header-acciones">
+                <a th:href="@{/}" th:title="#{plantilla.inicio}" th:aria-label="#{plantilla.inicio}"><i class="fa-solid fa-house"></i></a>
+                <a th:href="@{/carrito/listado}" th:title="#{plantilla.carrito}" th:aria-label="#{plantilla.carrito}" class="position-relative">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span th:if="${cantidadCarrito != null and cantidadCarrito > 0}" class="lj-badge"
+                          th:text="${cantidadCarrito}">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<!-- Fragmento #3b encabezado con título y espacio para el avatar (Ajustes, Perfil) -->
+<header th:fragment="headerAvatar(titulo, urlRegresar)" class="lj-header lj-header-titulo lj-header-avatar">
+    <div class="container lj-container">
+        <div class="lj-header-top">
+            <a th:if="${urlRegresar != null}" th:href="${urlRegresar}" class="lj-regresar"
+               th:title="#{accion.regresar}" th:aria-label="#{accion.regresar}">
+                <i class="fa-regular fa-circle-left"></i>
+            </a>
+            <h1 class="lj-header-h1" th:text="${titulo}">Título</h1>
+            <div class="lj-header-acciones">
+                <a th:href="@{/}" th:title="#{plantilla.inicio}" th:aria-label="#{plantilla.inicio}"><i class="fa-solid fa-house"></i></a>
+                <a th:href="@{/carrito/listado}" th:title="#{plantilla.carrito}" th:aria-label="#{plantilla.carrito}" class="position-relative">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span th:if="${cantidadCarrito != null and cantidadCarrito > 0}" class="lj-badge"
+                          th:text="${cantidadCarrito}">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<!-- Fragmento #4 encabezado de las pantallas de acceso (logo centrado, sin buscador) -->
+<header th:fragment="headerAcceso(urlRegresar)" class="lj-header lj-header-acceso">
+    <div class="container lj-container">
+        <div class="lj-header-top">
+            <a th:if="${urlRegresar != null}" th:href="${urlRegresar}" class="lj-regresar"
+               th:title="#{accion.regresar}" th:aria-label="#{accion.regresar}">
+                <i class="fa-regular fa-circle-left"></i>
+            </a>
+            <a th:href="@{/}" class="lj-marca">[[#{aplicacion.titulo}]]</a>
+        </div>
+    </div>
+</header>
+
+
+<!-- Fragmento #5 opciones del menú de administración (mantenimientos CRUD) -->
+<ul th:fragment="opcionesAdmin" class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" th:href="@{/categoria/listado}"><i class="fa-solid fa-layer-group me-2"></i>[[#{plantilla.categorias}]]</a></li>
+    <li><a class="dropdown-item" th:href="@{/producto/listado}"><i class="fa-solid fa-basket-shopping me-2"></i>[[#{plantilla.productos}]]</a></li>
+    <li><a class="dropdown-item" th:href="@{/oferta/listado}"><i class="fa-solid fa-tags me-2"></i>[[#{plantilla.ofertas}]]</a></li>
+    <li><a class="dropdown-item" th:href="@{/usuario/listado}"><i class="fa-solid fa-users me-2"></i>[[#{plantilla.usuarios}]]</a></li>
+    <li><a class="dropdown-item" th:href="@{/pedido/listado}"><i class="fa-solid fa-truck-fast me-2"></i>[[#{plantilla.pedidos}]]</a></li>
+</ul>
+
+
+<!-- Fragmento #6 navegación entre mantenimientos -->
+<nav th:fragment="adminNav(activo)" class="lj-admin-nav">
+    <a th:href="@{/categoria/listado}" th:classappend="${activo == 'categoria'} ? 'activo'">[[#{plantilla.categorias}]]</a>
+    <a th:href="@{/producto/listado}" th:classappend="${activo == 'producto'} ? 'activo'">[[#{plantilla.productos}]]</a>
+    <a th:href="@{/oferta/listado}" th:classappend="${activo == 'oferta'} ? 'activo'">[[#{plantilla.ofertas}]]</a>
+    <a th:href="@{/usuario/listado}" th:classappend="${activo == 'usuario'} ? 'activo'">[[#{plantilla.usuarios}]]</a>
+    <a th:href="@{/pedido/listado}" th:classappend="${activo == 'pedido'} ? 'activo'">[[#{plantilla.pedidos}]]</a>
+</nav>
+
+
+<!-- Fragmento #7 pie de página con enlaces de navegación -->
+<footer th:fragment="footer" class="lj-footer">
+    <div class="container lj-container">
+        <div class="row gy-4">
+            <div class="col-12 col-md-5">
+                <a th:href="@{/}" class="lj-footer-marca">[[#{aplicacion.titulo}]]</a>
+                <p class="mt-2 mb-0">[[#{footer.descripcion}]]</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h6>[[#{footer.tienda}]]</h6>
+                <ul class="list-unstyled mb-0">
+                    <li><a th:href="@{/}">[[#{plantilla.inicio}]]</a></li>
+                    <li><a th:href="@{/tienda/ofertas}">[[#{plantilla.ofertas}]]</a></li>
+                    <li><a th:href="@{/carrito/listado}">[[#{plantilla.carrito}]]</a></li>
+                    <li><a th:href="@{/pedido/mis-pedidos}">[[#{plantilla.misPedidos}]]</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-4">
+                <h6>[[#{footer.ayuda}]]</h6>
+                <ul class="list-unstyled mb-0">
+                    <li><a th:href="@{/soporte}">[[#{soporte.titulo}]]</a></li>
+                    <li><a th:href="@{/politicas}">[[#{politicas.titulo}]]</a></li>
+                    <li><a th:href="@{/idioma}">[[#{idioma.titulo}]]</a></li>
+                    <li><a th:href="@{/soporte/redes}">[[#{redes.titulo}]]</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="lj-footer-derechos">[[#{plantilla.derechos}]] &copy;</div>
+    </div>
+</footer>
+
+
+<!-- Fragmento #8 tarjeta de producto (imagen, nombre, botón Agregar y precio) -->
+<div th:fragment="tarjetaProducto(p, oferta)" class="col">
+    <div class="lj-producto" th:classappend="${p.agotado} ? 'lj-producto-agotado'">
+        <a class="lj-producto-card" th:href="@{/tienda/producto/{id}(id=${p.idProducto})}">
+            <span class="lj-producto-img" th:classappend="${#strings.isEmpty(p.rutaImagen)} ? 'lj-sin-foto'">
+                <img th:src="@{${p.imagenMostrar}}" th:alt="${p.descripcion}" loading="lazy"/>
+            </span>
+            <span class="lj-producto-nombre" th:text="${p.descripcion}">Producto</span>
+            <span th:if="${oferta != null}" class="lj-producto-oferta" th:text="${oferta.etiqueta}">50%</span>
+            <span th:if="${p.agotado}" class="badge text-bg-danger lj-producto-estado">[[#{producto.agotado}]]</span>
+        </a>
+        <form class="lj-producto-agregar" th:action="@{/carrito/agregar}" method="post">
+            <input type="hidden" name="idProducto" th:value="${p.idProducto}"/>
+            <button type="submit" class="lj-btn-agregar" th:disabled="${p.agotado}"
+                    th:title="#{accion.agregar}" th:aria-label="#{accion.agregar} + ' ' + ${p.descripcion}">
+                <i class="fa-solid fa-plus"></i><span>[[#{accion.agregar}]]</span>
+            </button>
+        </form>
+    </div>
+    <div class="lj-producto-precio">
+        <del th:if="${oferta != null and oferta.descuento}"
+             th:text="${'$' + #numbers.formatDecimal(p.precio, 1, 'COMMA', 2, 'POINT')}">$0.00</del>
+        <span th:text="${'$' + #numbers.formatDecimal(oferta != null ? oferta.precioOferta : p.precio, 1, 'COMMA', 2, 'POINT')}">$0.00</span>
+    </div>
+</div>
+
+
+<!-- Fragmento #9 cuadrícula de productos con estado vacío -->
+<div th:fragment="gridProductos(productos, mapaOfertas)">
+    <div th:if="${productos != null and !productos.empty}" class="row row-cols-2 row-cols-md-3 lj-grid">
+        <th:block th:each="p : ${productos}">
+            <div th:replace="~{general/fragmentos :: tarjetaProducto(${p}, ${mapaOfertas?.get(p.idProducto)})}"></div>
+        </th:block>
+    </div>
+    <div th:if="${productos == null or productos.empty}" class="lj-vacio">
+        <i class="fa-solid fa-basket-shopping d-block"></i>
+        <p class="mb-0">[[#{lista.vacia.productos}]]</p>
+    </div>
+</div>
+
+
+<!-- Fragmento #10 ventana tipo Toast para mostrar mensajes al usuario -->
+<section th:fragment="mostrarToast">
+    <div aria-live="polite" aria-atomic="true" class="toast-container position-fixed top-0 end-0 p-3 lj-toasts">
+        <div th:if="${error}" class="toast show lj-toast lj-toast-error" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="fa-solid fa-circle-exclamation me-2"></i>
+                <strong class="me-auto">[[#{error}]]</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" th:aria-label="#{accion.cerrar}"></button>
+            </div>
+            <div class="toast-body" th:text="${error}"></div>
+        </div>
+        <div th:if="${todoOk}" class="toast show lj-toast lj-toast-ok" role="status" aria-live="polite" aria-atomic="true">
+            <div class="toast-header">
+                <i class="fa-solid fa-square-check me-2"></i>
+                <strong class="me-auto">[[#{atencion}]]</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" th:aria-label="#{accion.cerrar}"></button>
+            </div>
+            <div class="toast-body" th:text="${todoOk}"></div>
+        </div>
+        <div th:if="${param.salir}" class="toast show lj-toast lj-toast-ok" role="status" aria-live="polite" aria-atomic="true">
+            <div class="toast-header">
+                <i class="fa-solid fa-right-from-bracket me-2"></i>
+                <strong class="me-auto">[[#{atencion}]]</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" th:aria-label="#{accion.cerrar}"></button>
+            </div>
+            <div class="toast-body">[[#{login.salir}]]</div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Fragmento #11 ventana modal verde del prototipo para confirmar acciones exitosas -->
+<section th:fragment="modalMensaje">
+    <div th:if="${modal != null}" class="modal fade lj-modal" id="modalMensaje" tabindex="-1" aria-hidden="true" data-mostrar="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <div class="lj-modal-icono"><i th:class="${modal['icono']}"></i></div>
+                    <h4 class="lj-modal-titulo" th:text="${modal['titulo']}">Título</h4>
+                    <p class="lj-modal-texto" th:text="${modal['texto']}">Texto</p>
+                    <button type="button" class="btn lj-btn-blanco" data-bs-dismiss="modal">[[#{accion.aceptar}]]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Fragmento #12 ventana modal para confirmar la eliminación de un registro -->
+<section th:fragment="confirmarEliminar(urlEliminar, campoId)">
+    <div class="modal fade lj-modal" id="confirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form method="post" th:action="${urlEliminar}">
+                    <div class="modal-body text-center">
+                        <div class="lj-modal-icono"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <h4 class="lj-modal-titulo">[[#{accion.confirmar}]]</h4>
+                        <p class="lj-modal-texto mb-2">[[#{accion.confirmar.texto1}]] <strong id="modalDescripcion"></strong>?</p>
+                        <p class="lj-modal-texto">[[#{accion.confirmar.texto2}]]</p>
+                        <input type="hidden" id="modalId" th:name="${campoId}"/>
+                        <div class="d-grid gap-3">
+                            <button type="button" class="btn lj-btn-blanco" data-bs-dismiss="modal">[[#{accion.regresar}]]</button>
+                            <button type="submit" class="btn lj-btn-negro">[[#{accion.eliminar}]]</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

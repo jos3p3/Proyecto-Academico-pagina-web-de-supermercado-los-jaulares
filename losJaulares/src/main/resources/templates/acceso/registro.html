@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerAcceso(@{/})}"></header>
+
+        <main class="container lj-container lj-main">
+            <nav th:replace="~{acceso/fragmentos :: pestanas('registro')}"></nav>
+
+            <form th:action="@{/registro/crear}" method="post" class="lj-form mt-5">
+                <div class="lj-input-icono">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" name="username" class="form-control" required maxlength="30" pattern="[A-Za-z0-9._\-]{3,30}"
+                           autocomplete="username" th:value="${username}" th:placeholder="#{login.username}" th:aria-label="#{login.username}"
+                           th:title="#{registro.ayuda.username}"/>
+                </div>
+                <div class="lj-input-icono">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" name="telefono" class="form-control" maxlength="25" autocomplete="tel"
+                           th:value="${telefono}" th:placeholder="#{usuario.telefono}" th:aria-label="#{usuario.telefono}"/>
+                </div>
+                <div class="lj-input-icono">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" name="correo" class="form-control" required maxlength="75" autocomplete="email"
+                           th:value="${correo}" th:placeholder="#{usuario.correo}" th:aria-label="#{usuario.correo}"/>
+                </div>
+                <div class="lj-input-icono">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="passwordRegistro" name="password" class="form-control" required minlength="6"
+                           autocomplete="new-password" th:placeholder="#{login.password}" th:aria-label="#{login.password}"/>
+                    <button type="button" class="lj-ver-clave" data-ver-clave="passwordRegistro" th:aria-label="#{login.verClave}">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn lj-btn-principal">[[#{registro.boton}]]</button>
+                </div>
+            </form>
+
+            <div class="lj-form">
+                <div th:replace="~{acceso/fragmentos :: social(#{registro.social})}"></div>
+            </div>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+        <script th:src="@{/js/modulos/acceso.js}"></script>
+    </body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerTienda(@{/})}"></header>
+
+        <main class="container lj-container lj-main">
+            <nav th:replace="~{tienda/fragmentos :: pestanasOfertas}"></nav>
+            <nav class="lj-migas" aria-label="breadcrumb">
+                <a th:href="@{/}">[[#{plantilla.inicio}]]</a><span class="sep">/</span><a
+                    th:href="@{/tienda/ofertas}">[[#{plantilla.ofertas}]]</a><span class="sep">/</span><strong
+                    th:text="${pestana == '2x1'} ? '2X1' : (${pestana == 'descuentos'} ? #{pestana.descuentos} : #{pestana.general})">opción</strong>
+            </nav>
+            <div th:if="${!ofertas.empty}" class="row row-cols-2 row-cols-md-3 lj-grid">
+                <th:block th:each="o : ${ofertas}">
+                    <div th:replace="~{general/fragmentos :: tarjetaProducto(${o.producto}, ${o})}"></div>
+                </th:block>
+            </div>
+            <div th:if="${ofertas.empty}" class="lj-vacio">
+                <i class="fa-solid fa-tags d-block"></i>
+                <p class="mb-0">[[#{oferta.vacio}]]</p>
+            </div>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+    </body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerTitulo(#{soporte.titulo}, @{/ajustes})}"></header>
+
+        <main class="container lj-container lj-main lj-angosto">
+            <nav class="lj-menu mt-4">
+                <a th:href="@{/soporte/faq}" class="lj-menu-item lj-menu-tarjeta">
+                    <i class="fa-regular fa-circle-question"></i>
+                    <span><strong>[[#{faq.titulo}]]</strong>[[#{soporte.faq.texto}]]</span>
+                    <i class="fa-solid fa-arrow-right lj-flecha"></i>
+                </a>
+                <a th:href="@{/soporte/chat}" class="lj-menu-item lj-menu-tarjeta">
+                    <i class="fa-regular fa-comments"></i>
+                    <span><strong>[[#{chat.titulo}]]</strong>[[#{soporte.chat.texto}]]</span>
+                    <i class="fa-solid fa-arrow-right lj-flecha"></i>
+                </a>
+                <a th:href="${'tel:' + #strings.replace(telefonoSoporte, ' ', '')}" class="lj-menu-item lj-menu-tarjeta">
+                    <i class="fa-solid fa-phone"></i>
+                    <span><strong>[[#{soporte.llamar}]] · [[${telefonoSoporte}]]</strong>[[#{soporte.llamar.texto}]]</span>
+                    <i class="fa-solid fa-arrow-right lj-flecha"></i>
+                </a>
+                <a th:href="@{/soporte/redes}" class="lj-menu-item lj-menu-tarjeta">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span><strong>[[#{redes.titulo}]]</strong>[[#{soporte.redes.texto}]]</span>
+                    <i class="fa-solid fa-arrow-right lj-flecha"></i>
+                </a>
+            </nav>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+    </body>
+</html>

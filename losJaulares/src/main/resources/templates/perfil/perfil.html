@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerAvatar(#{perfil.titulo}, @{/ajustes})}"></header>
+
+        <main class="container lj-container lj-main lj-angosto">
+            <div class="lj-avatar-bloque">
+                <img class="lj-avatar" th:src="@{${usuarioActual.imagenMostrar}}" alt=""/>
+                <div class="lj-avatar-nombre" th:text="${usuarioActual.nombreMostrar}">Andres</div>
+                <form th:action="@{/perfil/imagen}" method="post" enctype="multipart/form-data">
+                    <label for="imagenPerfil" class="lj-link-cambiar"><i class="fa-solid fa-camera me-1"></i>[[#{perfil.cambiarImagen}]]</label>
+                    <input type="file" id="imagenPerfil" name="imagenFile" accept="image/*" class="d-none" data-autoenviar="true"/>
+                </form>
+                <div class="small text-muted mt-1">
+                    <span th:text="${'@' + usuarioActual.username}">@usuario</span> &middot; <span th:text="${usuarioActual.correo}">correo</span>
+                </div>
+            </div>
+
+            <form th:action="@{/perfil/actualizar}" method="post" class="lj-form">
+                <div class="lj-input-icono">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" name="primerNombre" class="form-control" maxlength="30"
+                           th:value="${usuarioActual.primerNombre}" th:placeholder="#{perfil.primerNombre}" th:aria-label="#{perfil.primerNombre}"/>
+                </div>
+                <div class="lj-input-icono">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" name="segundoNombre" class="form-control" maxlength="30"
+                           th:value="${usuarioActual.segundoNombre}" th:placeholder="#{perfil.segundoNombre}" th:aria-label="#{perfil.segundoNombre}"/>
+                </div>
+                <div class="lj-input-icono">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" name="telefono" class="form-control" maxlength="25"
+                           th:value="${usuarioActual.telefono}" th:placeholder="#{perfil.telefono}" th:aria-label="#{perfil.telefono}"/>
+                </div>
+                <div class="text-center mt-5">
+                    <button type="submit" class="btn lj-btn-azul">[[#{perfil.actualizar}]]</button>
+                </div>
+            </form>
+            <div class="text-center mt-4">
+                <button type="button" class="btn lj-btn-rojo" data-bs-toggle="modal" data-bs-target="#bajaModal">[[#{perfil.borrar}]]</button>
+            </div>
+        </main>
+
+        <!-- "¿Seguro que deseas dar de baja tu cuenta?" (Frame 7) -->
+        <div class="modal fade lj-modal" id="bajaModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <form th:action="@{/perfil/eliminar}" method="post">
+                        <div class="modal-body text-center">
+                            <div class="lj-modal-icono"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <h4 class="lj-modal-titulo">[[#{perfil.baja.titulo}]]</h4>
+                            <p class="lj-modal-texto">[[#{perfil.baja.texto}]]</p>
+                            <div class="d-grid gap-3">
+                                <button type="button" class="btn lj-btn-blanco" data-bs-dismiss="modal">[[#{accion.regresar}]]</button>
+                                <button type="submit" class="btn lj-btn-negro">[[#{perfil.baja.boton}]]</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+        <section th:replace="~{general/fragmentos :: modalMensaje}"></section>
+    </body>
+</html>

@@ -1,0 +1,2278 @@
+/* =====================================================================
+   Los Jaulares - Hoja de estilos
+   Paleta y tipografías tomadas del prototipo (G4_SC305_KN Wireframes)
+   ===================================================================== */
+:root {
+    --lj-verde: #1e402b;          /* encabezados, botones principales */
+    --lj-verde-hover: #2a5a3c;
+    --lj-verde-claro: #44c174;    /* acentos, pestañas activas, pasos */
+    --lj-verde-suave: #c9e4d3;    /* fondo de imagen en ofertas */
+    --lj-dorado: #f9c040;         /* precios y porcentajes de ofertas */
+    --lj-crema: #fafffc;          /* fondo de tarjetas de producto */
+    --lj-gris: #d9d9d9;           /* tarjetas de oferta */
+    --lj-gris-input: #e6e6e6;     /* campos con ícono */
+    --lj-gris-borde: #888888;
+    --lj-texto: #111111;
+    --lj-texto-suave: #585858;
+    --lj-azul: #4080ff;
+    --lj-rojo: #df0000;
+    --lj-radio: 20px;
+    --lj-sombra: 0 4px 10px rgba(0, 0, 0, .12);
+    --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --bs-link-color: var(--lj-verde);
+    --bs-link-color-rgb: 30, 64, 43;
+    --bs-link-hover-color: var(--lj-verde-hover);
+}
+
+body {
+    font-family: var(--bs-body-font-family);
+    color: var(--lj-texto);
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, .lj-titulo-seccion, .lj-header-h1 {
+    font-family: 'Roboto', var(--bs-body-font-family);
+}
+
+a {
+    text-decoration: none;
+}
+
+.lj-container {
+    max-width: 1040px;
+}
+
+.lj-angosto {
+    max-width: 760px;
+}
+
+.lj-medio {
+    max-width: 940px;
+}
+
+.lj-main {
+    padding-top: 28px;
+    padding-bottom: 48px;
+    /* La cuadrícula de productos usa un espacio entre columnas más ancho que el relleno del
+       contenedor; se recorta ese sobrante para que no aparezca una barra horizontal */
+    overflow-x: clip;
+}
+
+/* ------------------------------ Encabezados ------------------------------ */
+.lj-header {
+    background-color: var(--lj-verde);
+    color: #fff;
+    position: relative;
+}
+
+.lj-header-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+}
+
+.lj-marca {
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.9rem, 4vw, 2.25rem);
+    letter-spacing: .2px;
+    line-height: 1.1;
+}
+
+.lj-marca:hover {
+    color: #fff;
+}
+
+.lj-regresar {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+    font-size: 1.9rem;
+    line-height: 1;
+    opacity: .9;
+}
+
+.lj-regresar:hover {
+    color: var(--lj-verde-claro);
+}
+
+.lj-header-acciones {
+    position: absolute;
+    right: 2px;   /* deja espacio a la burbuja del carrito para que no genere barra horizontal */
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 14px;
+}
+
+.lj-header-acciones a,
+.lj-header-acciones button {
+    color: #fff;
+    font-size: 1.15rem;
+    opacity: .85;
+    background: none;
+    border: 0;
+    padding: 0;
+}
+
+.lj-header-acciones a:hover,
+.lj-header-acciones button:hover {
+    opacity: 1;
+    color: var(--lj-verde-claro);
+}
+
+/* Encabezado principal de la tienda (logo + buscador + perfil) */
+.lj-header-tienda {
+    padding: 36px 0 28px;
+}
+
+.lj-header-tienda .lj-header-top {
+    min-height: 170px;
+}
+
+.lj-header-barra {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.lj-buscador {
+    position: relative;
+    flex: 1 1 auto;
+}
+
+.lj-buscador .form-control {
+    border-radius: 30px;
+    background-color: rgba(214, 214, 214, .8);
+    border: 1px solid rgba(0, 0, 0, .25);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, .25);
+    height: 58px;
+    padding: 0 70px 0 34px;
+    color: #222;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.15rem;
+}
+
+.lj-buscador .form-control::placeholder {
+    color: var(--lj-texto-suave);
+}
+
+.lj-buscador .form-control:focus {
+    background-color: #e9e9e9;
+    border-color: var(--lj-verde-claro);
+    box-shadow: 0 0 0 .2rem rgba(68, 193, 116, .35);
+}
+
+.lj-buscador-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 58px;
+    width: 58px;
+    border-radius: 30px;
+    border: 0;
+    background-color: rgba(200, 200, 200, .95);
+    color: #1d1b20;
+    font-size: 1.1rem;
+}
+
+.lj-buscador-btn:hover {
+    background-color: var(--lj-verde-claro);
+    color: #fff;
+}
+
+.lj-header-icono {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #d9d9d9;
+    font-size: 1.6rem;
+    line-height: 1;
+    min-width: 54px;
+}
+
+.lj-header-icono:hover {
+    color: #fff;
+}
+
+.lj-header-icono-texto {
+    font-size: 1rem;
+    margin-top: 6px;
+}
+
+.lj-badge {
+    position: absolute;
+    top: -8px;
+    right: -14px;
+    background-color: var(--lj-dorado);
+    color: var(--lj-verde);
+    font-size: .7rem;
+    font-weight: 700;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+}
+
+/* Menú de administración dentro del encabezado */
+.lj-admin-menu {
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.lj-admin-menu .btn {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 20px;
+    font-size: .85rem;
+    padding: 4px 14px;
+}
+
+.lj-admin-menu .btn:hover,
+.lj-admin-menu .btn.show {
+    background-color: var(--lj-verde-claro);
+    border-color: var(--lj-verde-claro);
+}
+
+/* Encabezado con título (Ajustes, Perfil, Mis órdenes, Soporte, Idioma...) */
+.lj-header-titulo {
+    padding: 58px 0;
+}
+
+.lj-header-h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-weight: 700;
+    color: #e6e6e6;
+    text-align: center;
+    padding: 0 90px;
+}
+
+.lj-header-titulo.lj-header-avatar {
+    padding: 22px 0 124px;
+}
+
+/* Encabezado de las pantallas de acceso (logo centrado) */
+.lj-header-acceso {
+    padding: 96px 0;
+}
+
+.lj-header-acceso .lj-marca {
+    font-family: 'Roboto', sans-serif;
+    font-size: clamp(2rem, 4vw, 2.5rem);
+}
+
+/* ------------------------------ Secciones ------------------------------ */
+.lj-seccion {
+    margin-bottom: 44px;
+}
+
+.lj-titulo-seccion {
+    font-size: 1.9rem;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.lj-ver-mas {
+    color: var(--lj-texto-suave);
+    font-size: 1.35rem;
+    font-weight: 500;
+}
+
+.lj-ver-mas:hover {
+    color: var(--lj-verde);
+}
+
+.lj-migas {
+    font-size: 1.25rem;
+    font-weight: 300;
+    margin-bottom: 18px;
+    color: #000;
+}
+
+.lj-migas a {
+    color: #000;
+}
+
+.lj-migas a:hover {
+    color: var(--lj-verde-claro);
+}
+
+.lj-migas strong {
+    font-weight: 700;
+}
+
+.lj-migas .sep {
+    margin: 0 2px;
+}
+
+/* ------------------------------ Categorías ------------------------------ */
+.lj-categorias {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-width: 840px;
+    margin: 0 auto;
+}
+
+.lj-categoria {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #000;
+    text-align: center;
+}
+
+.lj-categoria-icono {
+    width: 100%;
+    max-width: 158px;
+    aspect-ratio: 1 / .86;
+    background-color: var(--lj-crema);
+    border-radius: 14px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, .18);
+    border: 1px solid #eef3ef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.lj-categoria-icono img {
+    max-width: 62%;
+    max-height: 72%;
+    object-fit: contain;
+}
+
+.lj-categoria:hover .lj-categoria-icono {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 14px rgba(0, 0, 0, .2);
+}
+
+.lj-categoria-nombre {
+    margin-top: 10px;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    color: #000;
+}
+
+/* ------------------------------ Ofertas (carrusel) ------------------------------ */
+/* Réplica del componente del prototipo: tarjeta verde de 941 x 320 px con forma de "L"
+   (esquinas de 20 px) y el botón "Comprar oferta" de 311 x 106 px separado 21 px / 18 px.
+   --u equivale a 1 px del prototipo, así la tarjeta conserva sus proporciones en
+   cualquier ancho (escritorio y tablet). */
+.lj-carrusel {
+    padding-bottom: 4px;
+}
+
+.lj-carrusel .carousel-inner {
+    container-type: inline-size;
+}
+
+.lj-oferta {
+    --u: calc(min(100vw - 40px, 1016px) / 941);   /* respaldo para navegadores sin unidades cqw */
+    --lj-oferta-radio: calc(20 * var(--u));
+    --lj-oferta-boton-ancho: calc(311 * var(--u));
+    --lj-oferta-boton-alto: calc(106 * var(--u));
+    --lj-oferta-hueco-x: calc(21 * var(--u));
+    --lj-oferta-hueco-y: calc(18 * var(--u));
+    position: relative;
+}
+
+@supports (width: 1cqw) {
+    .lj-oferta {
+        --u: calc(100cqw / 941);
+    }
+}
+
+.lj-oferta-cuerpo {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: calc(320 * var(--u));
+    border-radius: var(--lj-oferta-radio);
+    overflow: hidden;
+    font-family: 'Inter', var(--bs-body-font-family);
+}
+
+/* La "L" verde se arma con dos piezas: la franja superior y la parte inferior izquierda */
+.lj-oferta-cuerpo::before,
+.lj-oferta-cuerpo::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    background-color: var(--lj-verde);
+}
+
+.lj-oferta-cuerpo::before {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(100% - var(--lj-oferta-boton-alto) - var(--lj-oferta-hueco-y));
+    border-radius: var(--lj-oferta-radio);
+}
+
+.lj-oferta-cuerpo::after {
+    top: calc(40 * var(--u));
+    left: 0;
+    bottom: 0;
+    width: calc(100% - var(--lj-oferta-boton-ancho) - var(--lj-oferta-hueco-x));
+    border-radius: 0 0 var(--lj-oferta-radio) var(--lj-oferta-radio);
+}
+
+/* Curva interior donde se unen las dos piezas de la "L" */
+.lj-oferta::before {
+    content: "";
+    position: absolute;
+    top: calc(100% - var(--lj-oferta-boton-alto) - var(--lj-oferta-hueco-y));
+    left: calc(100% - var(--lj-oferta-boton-ancho) - var(--lj-oferta-hueco-x));
+    width: var(--lj-oferta-radio);
+    height: var(--lj-oferta-radio);
+    background: radial-gradient(circle var(--lj-oferta-radio) at 100% 100%,
+            transparent calc(var(--lj-oferta-radio) - .5px), var(--lj-verde) var(--lj-oferta-radio));
+}
+
+/* Panel de la imagen: verde #44c174 al 17 % con el lado derecho redondeado */
+.lj-oferta-img {
+    flex: 0 0 calc(239 * var(--u));
+    background-color: rgba(68, 193, 116, .17);
+    border-radius: var(--lj-oferta-radio) calc(100 * var(--u)) calc(100 * var(--u)) var(--lj-oferta-radio);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(14 * var(--u)) calc(8 * var(--u));
+}
+
+.lj-oferta-img img {
+    max-width: 100%;
+    max-height: calc(240 * var(--u));
+    object-fit: contain;
+}
+
+.lj-oferta-info {
+    flex: 0 1 calc(395 * var(--u));
+    min-width: 0;
+    padding: calc(52 * var(--u)) calc(4 * var(--u)) calc(47 * var(--u)) calc(25 * var(--u));
+    display: flex;
+    flex-direction: column;
+}
+
+.lj-oferta-titulo {
+    font-size: calc(24 * var(--u));
+    font-weight: 400;
+    line-height: 1.2;
+    color: #fafffc;
+}
+
+.lj-oferta-desc {
+    margin-top: calc(29 * var(--u));
+    font-size: calc(24 * var(--u));
+    line-height: 1.2;
+    color: #d6d6d6;
+}
+
+/* Precio anterior (tachado, sin tachar el signo) y precio de oferta en dorado */
+.lj-oferta-precios {
+    margin-top: auto;
+    padding-top: calc(18 * var(--u));
+    display: grid;
+    grid-template-columns: calc(188 * var(--u)) auto;
+    align-items: baseline;
+    font-size: calc(24 * var(--u));
+    line-height: 1.2;
+    color: var(--lj-dorado);
+}
+
+.lj-oferta-antes {
+    grid-column: 1;
+    white-space: nowrap;
+}
+
+.lj-oferta-antes del {
+    text-decoration-thickness: max(1px, calc(2 * var(--u)));
+}
+
+.lj-oferta-precio {
+    grid-column: 2;
+    font-size: calc(32 * var(--u));
+    white-space: nowrap;
+}
+
+/* Porcentaje o 2x1 en la parte superior derecha de la tarjeta */
+.lj-oferta-etiqueta {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 27%;
+    height: calc(100% - var(--lj-oferta-boton-alto) - var(--lj-oferta-hueco-y));
+    padding-top: calc(14 * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(36 * var(--u));
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--lj-dorado);
+}
+
+/* Botón "Comprar oferta": bloque aparte en la esquina inferior derecha */
+.lj-oferta-comprar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: var(--lj-oferta-boton-ancho);
+    height: var(--lj-oferta-boton-alto);
+}
+
+.lj-btn-oferta {
+    /* Variables de Bootstrap para que presionado y deshabilitado (agotado) sigan en verde */
+    --bs-btn-bg: var(--lj-verde);
+    --bs-btn-color: #ffffff;
+    --bs-btn-hover-bg: var(--lj-verde-hover);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-active-bg: var(--lj-verde-hover);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-disabled-bg: var(--lj-verde);
+    --bs-btn-disabled-color: #ffffff;
+    --bs-btn-focus-box-shadow: 0 0 0 .25rem rgba(68, 193, 116, .5);
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--lj-oferta-radio);
+    background-color: var(--lj-verde);
+    color: #ffffff;
+    font-family: 'Inter', var(--bs-body-font-family);
+    font-size: calc(24 * var(--u));
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(3 * var(--u));
+}
+
+.lj-btn-oferta:hover,
+.lj-btn-oferta:focus-visible {
+    background-color: var(--lj-verde-hover);
+    color: #ffffff;
+}
+
+.lj-btn-oferta svg {
+    width: calc(48 * var(--u));
+    height: calc(48 * var(--u));
+    stroke-width: 1.8;
+    flex-shrink: 0;
+}
+
+.carousel-indicators.lj-indicadores {
+    position: static;
+    margin: 29px 0 0;
+}
+
+.carousel-indicators.lj-indicadores [data-bs-target] {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #d9d9d9;
+    border: 0;
+    margin: 0 7px;
+    opacity: 1;
+}
+
+.carousel-indicators.lj-indicadores .active {
+    background-color: #7f7f7f;
+}
+
+/* ------------------------------ Pestañas (pill) ------------------------------ */
+.lj-pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 34px;
+    margin-bottom: 26px;
+}
+
+.lj-pestana {
+    min-width: 185px;
+    text-align: center;
+    padding: 9px 24px;
+    border: 3px solid var(--lj-verde);
+    border-radius: 14px;
+    color: var(--lj-verde);
+    font-family: 'Inter', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 300;
+    line-height: 1.15;
+    background-color: #fff;
+}
+
+.lj-pestana:hover {
+    background-color: #eef7f1;
+    color: var(--lj-verde);
+}
+
+.lj-pestana.activo {
+    background-color: var(--lj-verde);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ------------------------------ Tarjetas de producto ------------------------------ */
+.lj-grid {
+    --bs-gutter-x: 3.3rem;
+    --bs-gutter-y: 2.6rem;
+}
+
+.lj-producto {
+    position: relative;
+}
+
+.lj-producto-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 400px;
+    padding: 26px 18px 64px;
+    background-color: var(--lj-crema);
+    border: 1px solid var(--lj-gris-borde);
+    border-radius: var(--lj-radio);
+    color: #000;
+    transition: box-shadow .15s ease, transform .15s ease;
+}
+
+.lj-producto-card:hover {
+    color: #000;
+    box-shadow: var(--lj-sombra);
+    transform: translateY(-2px);
+}
+
+.lj-producto-img {
+    height: 220px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lj-producto-img img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.lj-producto-nombre {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 1.2rem;
+    line-height: 1.3;
+}
+
+.lj-producto-oferta {
+    margin-top: 4px;
+    color: var(--lj-dorado);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.lj-producto-estado {
+    margin-top: 8px;
+}
+
+/* Productos sin fotografía: se muestra el ícono de la categoría más pequeño */
+.lj-sin-foto img {
+    max-height: 62% !important;
+    max-width: 62% !important;
+    opacity: .5;
+}
+
+.lj-producto-agotado .lj-producto-img img {
+    filter: grayscale(.7);
+    opacity: .6;
+}
+
+/* Botón circular verde que se expande a "Agregar" (Component 8 del prototipo) */
+.lj-producto-agregar {
+    position: absolute;
+    left: 16px;
+    bottom: 18px;
+    margin: 0;
+}
+
+.lj-btn-agregar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    height: 32px;
+    min-width: 32px;
+    padding: 0 9px;
+    border-radius: 16px;
+    border: 0;
+    background-color: var(--lj-verde);
+    color: #fff;
+    font-size: .8rem;
+    overflow: hidden;
+    transition: padding .2s ease, gap .2s ease;
+}
+
+.lj-btn-agregar span {
+    max-width: 0;
+    opacity: 0;
+    white-space: nowrap;
+    transition: max-width .25s ease, opacity .2s ease;
+    font-size: .95rem;
+}
+
+.lj-btn-agregar:hover:not(:disabled),
+.lj-btn-agregar:focus-visible {
+    padding: 0 16px 0 12px;
+    gap: 8px;
+}
+
+.lj-btn-agregar:hover:not(:disabled) span,
+.lj-btn-agregar:focus-visible span {
+    max-width: 120px;
+    opacity: 1;
+}
+
+.lj-btn-agregar:disabled {
+    background-color: #9aa59f;
+}
+
+.lj-producto-precio {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 1.45rem;
+}
+
+.lj-producto-precio del {
+    color: var(--lj-texto-suave);
+    font-size: 1rem;
+    margin-right: 8px;
+}
+
+/* ------------------------------ Vista del producto ------------------------------ */
+.lj-detalle {
+    border: 1px solid var(--lj-gris-borde);
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.lj-detalle-cabecera {
+    background-color: var(--lj-verde);
+    color: #fff;
+    padding: 36px 40px 0;
+}
+
+.lj-detalle-img {
+    background-color: #2d6141;
+    border-radius: 90px;
+    width: 100%;
+    max-width: 210px;
+    height: 270px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.lj-detalle-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.lj-detalle-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 26px;
+    font-size: 1.9rem;
+    font-weight: 300;
+}
+
+.lj-detalle-nombre {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    margin: 0;
+}
+
+.lj-detalle-precio del {
+    color: #b9c9be;
+    font-size: 1.1rem;
+    margin-right: 10px;
+}
+
+.lj-detalle-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: .95rem;
+}
+
+.lj-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 20px;
+    padding: 4px 12px;
+    background-color: rgba(255, 255, 255, .12);
+    color: #e6e6e6;
+}
+
+.lj-chip-oferta {
+    background-color: var(--lj-dorado);
+    color: var(--lj-verde);
+    font-weight: 700;
+}
+
+.lj-detalle-tabs {
+    margin: 30px -40px 0;
+    display: flex;
+}
+
+.lj-detalle-tabs .nav-item {
+    flex: 1 1 50%;
+}
+
+.lj-detalle-tabs .nav-link {
+    width: 100%;
+    color: #d9d9d9;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    border: 0;
+    border-bottom: 6px solid transparent;
+    border-radius: 0;
+    padding: 14px 10px 16px;
+    background: none;
+}
+
+.lj-detalle-tabs .nav-link.active {
+    color: #fff;
+    font-weight: 500;
+    border-bottom-color: var(--lj-verde-claro);
+}
+
+.lj-detalle-contenido {
+    padding: 36px 48px 10px;
+}
+
+.lj-detalle-contenido p {
+    text-align: center;
+    font-size: 1.3rem;
+    line-height: 1.55;
+    white-space: pre-line;
+}
+
+.lj-caracteristicas {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 680px;
+    columns: 2;
+    column-gap: 36px;
+}
+
+.lj-caracteristicas li {
+    break-inside: avoid;
+    padding: 12px 6px;
+    border-bottom: 1px solid #b7d7e8;
+    color: #1d3a8a;
+    font-size: .95rem;
+}
+
+.lj-detalle-comprar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 24px 24px 38px;
+}
+
+/* ------------------------------ Botones ------------------------------ */
+.lj-btn-principal,
+.lj-btn-azul,
+.lj-btn-rojo,
+.lj-btn-blanco,
+.lj-btn-negro,
+.lj-btn-secundario {
+    border-radius: 40px;
+    padding: 10px 36px;
+    font-size: 1.15rem;
+    border: 1px solid transparent;
+}
+
+.lj-btn-principal {
+    background-color: var(--lj-verde);
+    color: #fff;
+    min-width: 260px;
+    font-weight: 500;
+}
+
+.lj-btn-principal:hover,
+.lj-btn-principal:focus {
+    background-color: var(--lj-verde-hover);
+    color: #fff;
+}
+
+.lj-btn-principal:disabled {
+    background-color: #7c8a81;
+    color: #fff;
+}
+
+.lj-btn-xl {
+    min-width: min(100%, 340px);
+    font-size: 1.6rem;
+    padding: 8px 40px;
+}
+
+.lj-btn-grande {
+    min-width: min(100%, 560px);
+    font-size: 1.6rem;
+    padding: 10px 36px;
+}
+
+.lj-btn-azul {
+    background-color: var(--lj-azul);
+    border-color: #003fbc;
+    color: #fff;
+    width: 100%;
+    max-width: 460px;
+}
+
+.lj-btn-azul:hover {
+    background-color: #2f6ef0;
+    color: #fff;
+}
+
+.lj-btn-rojo {
+    background-color: var(--lj-rojo);
+    border-color: #9e0000;
+    color: #fff;
+    width: 100%;
+    max-width: 460px;
+}
+
+.lj-btn-rojo:hover {
+    background-color: #b80000;
+    color: #fff;
+}
+
+.lj-btn-blanco {
+    background-color: #fff;
+    color: #111;
+    width: 100%;
+}
+
+.lj-btn-blanco:hover {
+    background-color: #e9f6ee;
+    color: #111;
+}
+
+.lj-btn-negro {
+    background-color: #000;
+    color: #fff;
+    width: 100%;
+}
+
+.lj-btn-negro:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+.lj-btn-secundario {
+    background-color: #fff;
+    color: var(--lj-verde);
+    border-color: var(--lj-verde);
+}
+
+.lj-btn-secundario:hover {
+    background-color: var(--lj-verde);
+    color: #fff;
+}
+
+.lj-btn-pill-verde {
+    background-color: var(--lj-verde);
+    color: #fff;
+    border-radius: 14px;
+    padding: 6px 16px;
+    font-size: 1.2rem;
+}
+
+.lj-btn-pill-verde:hover {
+    background-color: var(--lj-verde-hover);
+    color: #fff;
+}
+
+.lj-btn-texto {
+    background: none;
+    border: 0;
+    color: #000;
+    font-size: 1.05rem;
+    padding: 6px 4px;
+}
+
+.lj-btn-texto:hover {
+    color: var(--lj-rojo);
+}
+
+.lj-btn-icono {
+    background: none;
+    border: 0;
+    color: #111;
+    font-size: 1.6rem;
+    padding: 4px 8px;
+}
+
+.lj-btn-icono:hover {
+    color: var(--lj-rojo);
+}
+
+.lj-link {
+    color: var(--lj-verde);
+    font-weight: 500;
+}
+
+.lj-link:hover {
+    color: var(--lj-verde-claro);
+}
+
+/* Selector de cantidad - 1 + */
+.lj-cantidad {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--lj-gris-borde);
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    margin: 0;
+}
+
+.lj-cantidad button {
+    border: 0;
+    background: none;
+    width: 34px;
+    height: 30px;
+    color: #111;
+    font-size: .8rem;
+}
+
+.lj-cantidad button:hover:not(:disabled) {
+    background-color: #eef7f1;
+    color: var(--lj-verde);
+}
+
+.lj-cantidad button:disabled {
+    color: #bbb;
+}
+
+.lj-cantidad span,
+.lj-cantidad input {
+    min-width: 36px;
+    width: 46px;
+    text-align: center;
+    font-size: 1.05rem;
+    border: 0;
+    outline: none;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.lj-cantidad input::-webkit-outer-spin-button,
+.lj-cantidad input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ------------------------------ Carrito ------------------------------ */
+.lj-carrito {
+    border: 1px solid #a5a5a5;
+    padding: 6px 32px;
+}
+
+.lj-carrito-item {
+    display: grid;
+    grid-template-columns: 130px 1fr auto;
+    gap: 22px;
+    padding: 22px 0;
+    border-bottom: 1px solid #8f8f8f;
+    align-items: stretch;
+}
+
+.lj-carrito-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+}
+
+.lj-carrito-img img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.lj-carrito-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 6px;
+}
+
+.lj-carrito-nombre {
+    font-size: 1.4rem;
+    color: #000;
+}
+
+.lj-carrito-nombre:hover {
+    color: var(--lj-verde);
+}
+
+.lj-carrito-precio {
+    font-size: 1.35rem;
+}
+
+.lj-carrito-precio del {
+    color: var(--lj-texto-suave);
+    font-size: .95rem;
+    margin-left: 6px;
+}
+
+.lj-carrito-info .lj-cantidad {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.lj-carrito-acciones {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 6px;
+}
+
+.lj-carrito-subtotal {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.lj-etiqueta-oferta {
+    display: inline-block;
+    background-color: var(--lj-dorado);
+    color: var(--lj-verde);
+    border-radius: 10px;
+    font-size: .8rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+.lj-totales {
+    margin: 34px 0 30px;
+    font-size: 1.8rem;
+}
+
+.lj-totales > div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.lj-totales .lj-descuento {
+    color: #2e8b57;
+    font-size: 1.35rem;
+}
+
+.lj-totales .lj-total {
+    font-weight: 600;
+}
+
+/* ------------------------------ Formularios ------------------------------ */
+.lj-form {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.lj-input-icono {
+    position: relative;
+    margin-bottom: 36px;
+}
+
+.lj-input-icono > i,
+.lj-input-icono > .lj-icono {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #111;
+    font-size: 1.1rem;
+    pointer-events: none;
+}
+
+.lj-input-icono .form-control,
+.lj-input-icono .form-select {
+    height: 62px;
+    border-radius: 30px;
+    background-color: var(--lj-gris-input);
+    border: 2px solid #a8a8a8;
+    padding-left: 54px;
+    padding-right: 52px;
+    font-size: 1.15rem;
+    color: #222;
+}
+
+.lj-input-icono .form-control::placeholder {
+    color: #585858;
+}
+
+.lj-input-icono .form-control:focus,
+.lj-input-icono .form-select:focus {
+    border-color: var(--lj-verde-claro);
+    box-shadow: 0 0 0 .2rem rgba(68, 193, 116, .25);
+    background-color: #f1f1f1;
+}
+
+.lj-ver-clave {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: 0;
+    font-size: 1.05rem;
+    color: #111;
+}
+
+.lj-campo {
+    margin-bottom: 22px;
+}
+
+.lj-campo > label,
+.lj-etiqueta {
+    font-size: 1.45rem;
+    margin-bottom: 8px;
+    display: block;
+    color: #000;
+}
+
+.lj-campo .form-control,
+.lj-campo .form-select {
+    height: 56px;
+    border-radius: 10px;
+    border: 1px solid var(--lj-gris-borde);
+    font-size: 1.05rem;
+}
+
+.lj-campo .form-control:focus,
+.lj-campo .form-select:focus,
+.lj-grupo .form-control:focus {
+    border-color: var(--lj-verde-claro);
+    box-shadow: 0 0 0 .2rem rgba(68, 193, 116, .25);
+}
+
+.lj-grupo {
+    display: flex;
+    border: 1px solid var(--lj-gris-borde);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.lj-grupo .form-control {
+    border: 0;
+    border-radius: 0;
+    height: 56px;
+    font-size: .95rem;
+}
+
+.lj-grupo .form-control + .form-control {
+    border-left: 1px solid var(--lj-gris-borde);
+}
+
+.lj-grupo-columna {
+    flex-direction: column;
+}
+
+.lj-grupo-columna > .form-control + .d-flex,
+.lj-grupo-columna > .form-control {
+    border-left: 0;
+}
+
+.lj-grupo-columna > .d-flex {
+    border-top: 1px solid var(--lj-gris-borde);
+}
+
+.lj-grupo .is-invalid,
+.lj-campo .is-invalid {
+    background-color: #fff3f3;
+}
+
+.lj-error {
+    color: #c00000;
+    font-size: .88rem;
+    margin-top: 4px;
+}
+
+.lj-subtitulo {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin: 30px 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lj-ayuda {
+    font-size: .9rem;
+    color: #222;
+    margin-bottom: 26px;
+}
+
+/* Interruptor de dos opciones (Enviar a domicilio / Recoger en tienda) */
+.lj-segmentado {
+    display: flex;
+    border: 2px solid var(--lj-verde);
+    border-radius: 34px;
+    background-color: var(--lj-crema);
+    overflow: hidden;
+    margin: 14px 0 34px;
+}
+
+.lj-segmento {
+    flex: 1 1 50%;
+    text-align: center;
+    padding: 18px 12px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.45rem;
+    color: var(--lj-verde);
+    cursor: pointer;
+    border-radius: 32px;
+    transition: background-color .15s ease;
+}
+
+.btn-check:checked + .lj-segmento {
+    background-color: var(--lj-verde);
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-check:focus-visible + .lj-segmento {
+    outline: 3px solid var(--lj-verde-claro);
+}
+
+.lj-tienda-card {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    border: 1px solid var(--lj-gris-borde);
+    border-radius: 10px;
+    padding: 22px 24px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 300;
+}
+
+.lj-tienda-card i {
+    font-size: 1.6rem;
+    margin-top: 4px;
+}
+
+/* ------------------------------ Acceso (login / registro) ------------------------------ */
+.lj-acceso-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    border-bottom: 2px solid var(--lj-verde);
+    margin: 10px auto 46px;
+    max-width: 740px;
+}
+
+.lj-acceso-tab {
+    padding: 7px 34px;
+    color: #000;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 300;
+    font-size: 1.2rem;
+    border-radius: 14px 14px 0 0;
+}
+
+.lj-acceso-tab.activo {
+    background-color: var(--lj-verde);
+    color: #fff;
+    font-weight: 700;
+    border-radius: 14px;
+    margin-bottom: 4px;
+}
+
+.lj-acceso-tab:hover:not(.activo) {
+    color: var(--lj-verde-claro);
+}
+
+.lj-acceso-titulo {
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom: 14px;
+}
+
+.lj-acceso-texto {
+    text-align: center;
+    max-width: 380px;
+    margin: 0 auto 46px;
+    font-size: .95rem;
+}
+
+.lj-social {
+    margin-top: 40px;
+}
+
+.lj-social p {
+    margin-bottom: 14px;
+}
+
+.lj-btn-social {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 56px;
+    border-radius: 30px;
+    background-color: var(--lj-gris-input);
+    border: 2px solid #a8a8a8;
+    padding: 0 18px;
+    font-size: .9rem;
+    color: #000;
+}
+
+.lj-btn-social:hover {
+    background-color: #dcdcdc;
+}
+
+.lj-btn-social img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+.lj-codigo {
+    display: flex;
+    justify-content: center;
+    gap: clamp(8px, 3vw, 38px);
+    margin: 10px 0 60px;
+}
+
+.lj-codigo input {
+    width: clamp(52px, 13vw, 148px);
+    height: clamp(64px, 14vw, 160px);
+    border-radius: 18px;
+    border: 2px solid transparent;
+    background-color: var(--lj-gris);
+    text-align: center;
+    font-size: clamp(1.6rem, 5vw, 3rem);
+    font-weight: 600;
+}
+
+.lj-codigo input:focus {
+    outline: none;
+    border-color: var(--lj-verde-claro);
+    background-color: #ececec;
+}
+
+.lj-demo {
+    background-color: #f2f8f4;
+    border: 1px dashed var(--lj-verde-claro);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: .9rem;
+    margin-top: 30px;
+}
+
+/* ------------------------------ Mis pedidos ------------------------------ */
+.lj-tabs-linea {
+    display: flex;
+    margin-bottom: 24px;
+}
+
+.lj-tabs-linea a {
+    flex: 1 1 50%;
+    text-align: center;
+    padding: 12px 10px 14px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 300;
+    color: #000;
+    border-bottom: 5px solid var(--lj-verde);
+}
+
+.lj-tabs-linea a.activo {
+    font-weight: 500;
+    border-bottom-color: var(--lj-verde-claro);
+}
+
+.lj-orden {
+    border: 1px solid #7b7b7b;
+    padding: 26px 30px 18px;
+    margin-bottom: 40px;
+}
+
+.lj-orden-top {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+}
+
+.lj-orden-icono {
+    width: 108px;
+    max-width: 22%;
+}
+
+.lj-orden-datos {
+    flex: 1 1 auto;
+    font-size: 1.45rem;
+}
+
+.lj-orden-num {
+    margin-bottom: 8px;
+}
+
+.lj-orden-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.lj-seguimiento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+    margin: 30px 8% 26px 0;
+}
+
+.lj-paso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    font-size: 1.15rem;
+}
+
+.lj-paso-punto {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--lj-gris);
+    position: relative;
+    z-index: 1;
+}
+
+.lj-paso::after {
+    content: "";
+    position: absolute;
+    bottom: 11px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background-color: var(--lj-gris);
+}
+
+.lj-paso:last-child::after {
+    display: none;
+}
+
+.lj-paso.completo .lj-paso-punto {
+    background-color: var(--lj-verde-claro);
+    border: 2px solid var(--lj-verde);
+}
+
+.lj-paso.completo.linea::after {
+    background-color: var(--lj-verde-claro);
+}
+
+.lj-orden-resumen {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.lj-detalle-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lj-detalle-lista li {
+    display: grid;
+    grid-template-columns: 110px 1fr auto;
+    gap: 18px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #8f8f8f;
+}
+
+.lj-detalle-lista img {
+    max-height: 110px;
+    max-width: 100%;
+    object-fit: contain;
+    justify-self: center;
+}
+
+/* ------------------------------ Ajustes / Perfil ------------------------------ */
+.lj-avatar-bloque {
+    text-align: center;
+    margin-top: -150px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.lj-avatar {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #2fb36a;
+    border: 6px solid #fff;
+}
+
+.lj-avatar-nombre {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    margin-top: 10px;
+}
+
+.lj-link-cambiar {
+    cursor: pointer;
+    font-size: 1rem;
+    color: #000;
+}
+
+.lj-link-cambiar:hover {
+    color: var(--lj-verde-claro);
+}
+
+.lj-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 740px;
+    margin: 0 auto;
+}
+
+.lj-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 66px;
+    padding: 0 28px;
+    border-radius: 34px;
+    background-color: var(--lj-gris-input);
+    border: 2px solid #a8a8a8;
+    color: #333;
+    font-size: 1.2rem;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+
+.lj-menu-item:hover {
+    background-color: #dfeee5;
+    border-color: var(--lj-verde-claro);
+    color: #111;
+}
+
+.lj-menu-item > i:first-child,
+.lj-menu-item > img:first-child {
+    width: 26px;
+    font-size: 1.3rem;
+    color: #111;
+    text-align: center;
+}
+
+.lj-menu-item .lj-flecha {
+    margin-left: auto;
+    font-size: 1.6rem;
+    color: #111;
+}
+
+.lj-menu-item.activo {
+    border-color: var(--lj-verde-claro);
+    background-color: #dfeee5;
+    font-weight: 600;
+}
+
+.lj-menu-item .lj-menu-sub {
+    color: var(--lj-texto-suave);
+    font-size: .9rem;
+}
+
+.lj-menu-tarjeta {
+    min-height: 98px;
+    align-items: flex-start;
+    padding-top: 22px;
+    padding-bottom: 18px;
+}
+
+.lj-menu-tarjeta strong {
+    display: block;
+    color: #333;
+    font-size: .95rem;
+}
+
+.lj-bandera {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.lj-menu-admin {
+    gap: 14px;
+}
+
+.lj-menu-admin .lj-menu-item {
+    min-height: 54px;
+}
+
+.lj-titulo-menu {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    max-width: 740px;
+    margin: 44px auto 16px;
+}
+
+.lj-redes .lj-menu-item {
+    justify-content: center;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: #454545;
+    min-height: 92px;
+}
+
+.lj-politica {
+    border: 1px solid var(--lj-gris-borde);
+    background-color: #eeeeee;
+    padding: 40px 36px;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+/* ------------------------------ Chat ------------------------------ */
+.lj-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-height: 420px;
+    padding-bottom: 20px;
+}
+
+.lj-burbuja {
+    max-width: 76%;
+    border-radius: 24px;
+    background-color: var(--lj-gris-input);
+    border: 2px solid #a8a8a8;
+    padding: 16px 24px;
+    display: flex;
+    gap: 14px;
+}
+
+.lj-burbuja.propia {
+    align-self: flex-end;
+    background-color: #dfeee5;
+    border-color: var(--lj-verde-claro);
+}
+
+.lj-burbuja-autor {
+    font-weight: 700;
+    font-size: .9rem;
+}
+
+.lj-burbuja-hora {
+    color: var(--lj-texto-suave);
+    font-size: .75rem;
+    margin-top: 4px;
+}
+
+.lj-chat-form {
+    display: flex;
+    gap: 12px;
+    position: sticky;
+    bottom: 12px;
+    background: #fff;
+    padding-top: 10px;
+}
+
+.lj-chat-form .form-control {
+    height: 64px;
+    border-radius: 22px;
+    background-color: var(--lj-gris-input);
+    border: 2px solid #a8a8a8;
+    font-size: 1.4rem;
+    padding: 0 24px;
+}
+
+.lj-chat-form .btn {
+    border-radius: 22px;
+    min-width: 64px;
+}
+
+/* ------------------------------ Modales del prototipo ------------------------------ */
+.lj-modal .modal-content {
+    background-color: var(--lj-verde);
+    color: #fff;
+    border-radius: 36px;
+    border: 0;
+    padding: 18px 26px 30px;
+}
+
+.lj-modal-icono {
+    font-size: 2.6rem;
+    color: #0e1f15;
+    margin: 6px 0 22px;
+}
+
+.lj-modal-titulo {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+.lj-modal-texto {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 26px;
+}
+
+.lj-modal-claro .modal-content {
+    border-radius: 18px;
+}
+
+/* ------------------------------ Mantenimientos (ADMIN) ------------------------------ */
+.lj-admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 26px;
+}
+
+.lj-admin-nav a {
+    border: 2px solid var(--lj-verde);
+    border-radius: 20px;
+    padding: 6px 18px;
+    color: var(--lj-verde);
+    font-weight: 500;
+}
+
+.lj-admin-nav a.activo,
+.lj-admin-nav a:hover {
+    background-color: var(--lj-verde);
+    color: #fff;
+}
+
+.lj-tabla-card {
+    border: 1px solid #d5ddd8;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.lj-tabla-card .card-header {
+    background-color: var(--lj-crema);
+    border-bottom: 1px solid #d5ddd8;
+}
+
+.lj-tabla-card .card-header h4 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.lj-tabla thead th {
+    background-color: var(--lj-verde);
+    color: #fff;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.lj-tabla td {
+    vertical-align: middle;
+}
+
+.lj-tabla img {
+    max-height: 56px;
+    max-width: 70px;
+    object-fit: contain;
+}
+
+.lj-total-card {
+    background-color: var(--lj-verde);
+    color: #fff;
+    border-radius: 16px;
+    text-align: center;
+    padding: 22px 12px;
+    margin-bottom: 16px;
+}
+
+.lj-total-card h3 {
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin-bottom: 6px;
+}
+
+.lj-total-card .valor {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.lj-modal-form .modal-content {
+    border-radius: 18px;
+    border: 0;
+}
+
+.lj-modal-form .modal-header {
+    border-radius: 18px 18px 0 0;
+}
+
+.lj-modal-form .modal-header.bg-agregar {
+    background-color: var(--lj-verde);
+    color: #fff;
+}
+
+.lj-modal-form .modal-header.bg-agregar .btn-close {
+    filter: invert(1);
+}
+
+.lj-modal-form .modal-header.bg-editar {
+    background-color: var(--lj-dorado);
+    color: var(--lj-verde);
+}
+
+.lj-preview {
+    max-height: 160px;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 4px;
+}
+
+/* ------------------------------ Mensajes (toasts) ------------------------------ */
+.lj-toasts {
+    z-index: 1090;
+}
+
+.lj-toast {
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+    overflow: hidden;
+}
+
+.lj-toast .toast-header {
+    color: #fff;
+    border: 0;
+}
+
+.lj-toast-ok .toast-header {
+    background-color: var(--lj-verde);
+}
+
+.lj-toast-error .toast-header {
+    background-color: #b3261e;
+}
+
+.lj-toast-info .toast-header {
+    background-color: #2f6ef0;
+}
+
+.lj-toast .btn-close {
+    filter: invert(1);
+}
+
+/* ------------------------------ Estados vacíos ------------------------------ */
+.lj-vacio {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--lj-texto-suave);
+}
+
+.lj-vacio i {
+    font-size: 3rem;
+    color: #b9c9be;
+    margin-bottom: 14px;
+}
+
+/* ------------------------------ Pie de página ------------------------------ */
+.lj-footer {
+    background-color: var(--lj-verde);
+    color: #d9d9d9;
+    padding: 36px 0 18px;
+    margin-top: 30px;
+    font-size: .95rem;
+}
+
+.lj-footer a {
+    color: #d9d9d9;
+}
+
+.lj-footer a:hover {
+    color: var(--lj-verde-claro);
+}
+
+.lj-footer h6 {
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.lj-footer li {
+    margin-bottom: 6px;
+}
+
+.lj-footer-marca {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: #fff !important;
+}
+
+.lj-footer-derechos {
+    border-top: 1px solid rgba(255, 255, 255, .15);
+    margin-top: 22px;
+    padding-top: 14px;
+    text-align: center;
+    font-size: .85rem;
+}
+
+/* ------------------------------ Responsivo ------------------------------ */
+@media (max-width: 767.98px) {
+    .lj-header-tienda {
+        padding: 22px 0 18px;
+    }
+    .lj-header-tienda .lj-header-top {
+        min-height: 70px;
+    }
+    .lj-header-barra {
+        gap: 10px;
+    }
+    .lj-header-icono {
+        min-width: 42px;
+        font-size: 1.35rem;
+    }
+    .lj-categorias {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 18px;
+    }
+    .lj-pestanas {
+        gap: 12px;
+    }
+    .lj-pestana {
+        min-width: 0;
+        font-size: 1.15rem;
+        padding: 8px 16px;
+    }
+    .lj-grid {
+        --bs-gutter-x: 1rem;
+        --bs-gutter-y: 1.4rem;
+    }
+    .lj-producto-card {
+        min-height: 300px;
+        padding: 16px 10px 56px;
+    }
+    .lj-producto-img {
+        height: 150px;
+    }
+    .lj-oferta {
+        --u: 1px;
+    }
+    .lj-oferta-cuerpo {
+        flex-direction: column;
+        min-height: 345px;
+    }
+    .lj-oferta-cuerpo::before {
+        height: 100%;
+    }
+    .lj-oferta-cuerpo::after,
+    .lj-oferta::before {
+        display: none;
+    }
+    .lj-oferta-img {
+        flex-basis: auto;
+        height: 190px;
+        padding: 14px;
+        border-radius: 20px 20px 80px 80px;
+    }
+    .lj-oferta-img img {
+        max-height: 160px;
+    }
+    .lj-oferta-info {
+        flex-basis: auto;
+        padding: 18px 20px 20px;
+    }
+    .lj-oferta-titulo {
+        font-size: 1.25rem;
+    }
+    .lj-oferta-desc {
+        margin-top: 8px;
+        font-size: 1rem;
+    }
+    .lj-oferta-precios {
+        display: flex;
+        gap: 18px;
+        padding-top: 14px;
+        font-size: 1.05rem;
+    }
+    .lj-oferta-precio {
+        font-size: 1.5rem;
+    }
+    .lj-oferta-etiqueta {
+        top: auto;
+        bottom: 18px;
+        right: 20px;
+        width: auto;
+        height: auto;
+        padding: 0;
+        font-size: 1.9rem;
+    }
+    .lj-oferta-comprar {
+        position: static;
+        width: 100%;
+        height: 64px;
+        margin-top: 12px;
+    }
+    .lj-btn-oferta {
+        font-size: 1.2rem;
+        gap: 6px;
+    }
+    .lj-btn-oferta svg {
+        width: 34px;
+        height: 34px;
+    }
+    .lj-detalle-cabecera {
+        padding: 24px 20px 0;
+    }
+    .lj-detalle-tabs {
+        margin: 20px -20px 0;
+        flex-wrap: nowrap;
+    }
+    .lj-detalle-tabs .nav-link {
+        font-size: 1.15rem;
+        padding: 12px 6px 14px;
+    }
+    .lj-detalle-fila,
+    .lj-detalle-nombre {
+        font-size: 1.35rem;
+    }
+    .lj-titulo-seccion {
+        font-size: 1.5rem;
+    }
+    .lj-categoria-nombre {
+        font-size: 1rem;
+    }
+    .lj-producto-nombre {
+        font-size: 1rem;
+    }
+    .lj-producto-precio {
+        font-size: 1.15rem;
+    }
+    .lj-totales {
+        font-size: 1.35rem;
+    }
+    .lj-carrito-nombre,
+    .lj-carrito-precio {
+        font-size: 1.1rem;
+    }
+    .lj-subtitulo,
+    .lj-segmento,
+    .lj-campo > label,
+    .lj-etiqueta {
+        font-size: 1.15rem;
+    }
+    .lj-header-titulo {
+        padding: 34px 0;
+    }
+    .lj-header-acceso {
+        padding: 56px 0;
+    }
+    .lj-detalle-contenido {
+        padding: 24px 18px 6px;
+    }
+    .lj-caracteristicas {
+        columns: 1;
+    }
+    .lj-carrito {
+        padding: 4px 14px;
+    }
+    .lj-carrito-item {
+        grid-template-columns: 84px 1fr auto;
+        gap: 12px;
+    }
+    .lj-carrito-img {
+        height: 100px;
+    }
+    .lj-orden {
+        padding: 18px 16px 14px;
+    }
+    .lj-orden-top {
+        flex-wrap: wrap;
+    }
+    .lj-orden-botones {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    .lj-seguimiento {
+        margin-right: 0;
+    }
+    .lj-paso {
+        font-size: .8rem;
+    }
+    .lj-tabs-linea a {
+        font-size: 1.15rem;
+    }
+    .lj-header-h1 {
+        padding: 0 70px;
+    }
+    .lj-avatar {
+        width: 170px;
+        height: 170px;
+    }
+    .lj-avatar-bloque {
+        margin-top: -92px;
+    }
+    .lj-btn-principal {
+        min-width: 0;
+        width: 100%;
+    }
+    .lj-acceso-tabs {
+        gap: 10px;
+    }
+    .lj-acceso-tab {
+        padding: 7px 16px;
+    }
+}

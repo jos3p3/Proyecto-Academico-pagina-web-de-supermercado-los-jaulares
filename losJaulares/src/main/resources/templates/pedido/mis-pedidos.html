@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerTitulo(#{pedidos.titulo}, @{/ajustes})}"></header>
+
+        <main class="container lj-container lj-main lj-medio">
+            <nav class="lj-tabs-linea">
+                <a th:href="@{/pedido/mis-pedidos}" th:classappend="${tab == 'actuales'} ? 'activo'">[[#{pedidos.actuales}]]</a>
+                <a th:href="@{/pedido/mis-pedidos(tab='anteriores')}" th:classappend="${tab == 'anteriores'} ? 'activo'">[[#{pedidos.anteriores}]]</a>
+            </nav>
+
+            <div th:if="${pedidos.empty}" class="lj-vacio">
+                <i class="fa-solid fa-box-open d-block"></i>
+                <p th:text="${tab == 'anteriores'} ? #{pedidos.vacio.anteriores} : #{pedidos.vacio.actuales}">Sin pedidos</p>
+                <a th:href="@{/}" class="btn lj-btn-principal">[[#{carrito.seguirComprando}]]</a>
+            </div>
+
+            <article th:each="p : ${pedidos}" class="lj-orden">
+                <div class="lj-orden-top">
+                    <img class="lj-orden-icono" th:src="@{/img/iconos/carrito-pedido.png}" alt=""/>
+                    <div class="lj-orden-datos">
+                        <div class="lj-orden-num" th:text="#{pedido.orden(${p.idPedido})}">Orden #1</div>
+                        <div th:text="${'$' + #numbers.formatDecimal(p.total, 1, 'COMMA', 2, 'POINT')}">$00.00</div>
+                    </div>
+                    <div class="lj-orden-botones">
+                        <button type="button" class="btn lj-btn-pill-verde" data-bs-toggle="modal"
+                                th:data-bs-target="${'#detallePedido' + p.idPedido}">[[#{pedido.detalle}]]</button>
+                        <button th:if="${p.cancelable}" type="button" class="lj-btn-texto" data-bs-toggle="modal"
+                                data-bs-target="#cancelarModal" th:data-id="${p.idPedido}">[[#{pedido.cancelar}]]</button>
+                    </div>
+                </div>
+                <th:block th:if="${p.estado.name() != 'CANCELADO'}">
+                    <div th:replace="~{pedido/fragmentos :: seguimiento(${p})}"></div>
+                </th:block>
+                <div th:if="${p.estado.name() == 'CANCELADO'}" class="my-4">
+                    <span class="badge rounded-pill text-bg-danger fs-6"><i class="fa-solid fa-ban me-1"></i>[[#{pedido.estado.CANCELADO}]]</span>
+                </div>
+                <p th:replace="~{pedido/fragmentos :: resumen(${p})}"></p>
+                <div th:replace="~{pedido/fragmentos :: modalDetalle(${p})}"></div>
+            </article>
+        </main>
+
+        <!-- Confirmación "¿Seguro que deseas cancelar su orden?" (Frame 8) -->
+        <div class="modal fade lj-modal" id="cancelarModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <form th:action="@{/pedido/cancelar}" method="post">
+                        <div class="modal-body text-center">
+                            <div class="lj-modal-icono"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <h4 class="lj-modal-titulo">[[#{pedido.cancelar.titulo}]]</h4>
+                            <p class="lj-modal-texto">[[#{pedido.cancelar.texto}]]</p>
+                            <input type="hidden" name="idPedido" id="cancelarId"/>
+                            <div class="d-grid gap-3">
+                                <button type="button" class="btn lj-btn-blanco" data-bs-dismiss="modal">[[#{accion.regresar}]]</button>
+                                <button type="submit" class="btn lj-btn-negro">[[#{pedido.cancelar}]]</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- "Su compra se realizó con éxito" (Frame 5) -->
+        <div th:if="${compraExitosa != null}" class="modal fade lj-modal" id="modalCompra" tabindex="-1" aria-hidden="true" data-mostrar="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body text-center">
+                        <div class="lj-modal-icono"><i class="fa-solid fa-check"></i></div>
+                        <h4 class="lj-modal-titulo">[[#{compra.exito.titulo}]]</h4>
+                        <p class="lj-modal-texto" th:text="#{compra.exito.texto(${compraExitosa})}">Gracias por su compra.</p>
+                        <div class="d-grid gap-3">
+                            <a th:href="@{/}" class="btn lj-btn-blanco">[[#{compra.exito.regresar}]]</a>
+                            <button type="button" class="btn lj-btn-negro" data-bs-dismiss="modal">[[#{compra.exito.verPedido}]]</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+        <script th:src="@{/js/modulos/pedido.js}"></script>
+    </body>
+</html>

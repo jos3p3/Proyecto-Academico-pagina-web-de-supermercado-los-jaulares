@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: headerTitulo(#{idioma.titulo}, @{/ajustes})}"></header>
+
+        <main class="container lj-container lj-main lj-angosto">
+            <p class="lj-etiqueta fw-semibold mb-4">[[#{idioma.seleccione}]]</p>
+            <nav class="lj-menu">
+                <a th:href="@{/idioma(lang='es')}" class="lj-menu-item" th:classappend="${#locale.toString() == 'es'} ? 'activo'">
+                    <img class="lj-bandera" th:src="@{/img/banderas/es.png}" alt=""/>
+                    <span>Español <span class="lj-menu-sub" th:text="'· ' + #{idioma.es}"></span></span>
+                    <i th:if="${#locale.toString() == 'es'}" class="fa-solid fa-check lj-flecha"></i>
+                </a>
+                <a th:href="@{/idioma(lang='es_MX')}" class="lj-menu-item" th:classappend="${#locale.toString() == 'es_MX'} ? 'activo'">
+                    <img class="lj-bandera" th:src="@{/img/banderas/mx.png}" alt=""/>
+                    <span>Español (México) <span class="lj-menu-sub" th:text="'· ' + #{idioma.es_MX}"></span></span>
+                    <i th:if="${#locale.toString() == 'es_MX'}" class="fa-solid fa-check lj-flecha"></i>
+                </a>
+                <a th:href="@{/idioma(lang='en')}" class="lj-menu-item" th:classappend="${#locale.toString() == 'en'} ? 'activo'">
+                    <img class="lj-bandera" th:src="@{/img/banderas/us.png}" alt=""/>
+                    <span>English <span class="lj-menu-sub" th:text="'· ' + #{idioma.en}"></span></span>
+                    <i th:if="${#locale.toString() == 'en'}" class="fa-solid fa-check lj-flecha"></i>
+                </a>
+                <a th:href="@{/idioma(lang='de')}" class="lj-menu-item" th:classappend="${#locale.toString() == 'de'} ? 'activo'">
+                    <img class="lj-bandera" th:src="@{/img/banderas/de.png}" alt=""/>
+                    <span>Deutsch <span class="lj-menu-sub" th:text="'· ' + #{idioma.de}"></span></span>
+                    <i th:if="${#locale.toString() == 'de'}" class="fa-solid fa-check lj-flecha"></i>
+                </a>
+                <a th:href="@{/idioma(lang='zh')}" class="lj-menu-item" th:classappend="${#locale.toString() == 'zh'} ? 'activo'">
+                    <img class="lj-bandera" th:src="@{/img/banderas/cn.png}" alt=""/>
+                    <span>中文 <span class="lj-menu-sub" th:text="'· ' + #{idioma.zh}"></span></span>
+                    <i th:if="${#locale.toString() == 'zh'}" class="fa-solid fa-check lj-flecha"></i>
+                </a>
+                <a th:href="@{/idioma(lang='ja')}" class="lj-menu-item" th:classappend="${#locale.toString() == 'ja'} ? 'activo'">
+                    <img class="lj-bandera" th:src="@{/img/banderas/jp.png}" alt=""/>
+                    <span>日本語 <span class="lj-menu-sub" th:text="'· ' + #{idioma.ja}"></span></span>
+                    <i th:if="${#locale.toString() == 'ja'}" class="fa-solid fa-check lj-flecha"></i>
+                </a>
+                <a th:href="@{/idioma(lang='fr')}" class="lj-menu-item" th:classappend="${#locale.toString() == 'fr'} ? 'activo'">
+                    <img class="lj-bandera" th:src="@{/img/banderas/fr.png}" alt=""/>
+                    <span>Français <span class="lj-menu-sub" th:text="'· ' + #{idioma.fr}"></span></span>
+                    <i th:if="${#locale.toString() == 'fr'}" class="fa-solid fa-check lj-flecha"></i>
+                </a>
+            </nav>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+    </body>
+</html>
